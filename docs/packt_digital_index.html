@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packt Digital - Salesforce Technical Architect Scenario</title>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #f59e0b;
+            --text-color: #333;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --digital-color: #06b6d4;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .scenario-overview {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-overview h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #e0e7ff;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #c7d2fe;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card h3::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .system-architecture {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-card {
+            background: #fffbeb;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .system-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #92400e;
+        }
+
+        .highlight-box {
+            background: #dbeafe;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0369a1;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .user-card {
+            background: #ecfdf5;
+            border: 1px solid #bfgfd7;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .user-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #065f46;
+        }
+
+        .challenge-box {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .challenge-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #b91c1c;
+        }
+
+        .integration-badge {
+            background: var(--warning-color);
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .mobile-badge {
+            background: var(--digital-color);
+            color: white;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Packt Digital (PD)</h1>
+        <p>Salesforce Certified Technical Architect - Sample Review Board Scenario</p>
+    </header>
+
+    <div class="container">
+        <div class="scenario-overview">
+            <h2>Project Overview</h2>
+            <p><strong>Packt Digital (PD)</strong> is an innovative software reseller operating across Europe, offering a broad set of software services including support and maintenance. They're undergoing a digital transformation involving Salesforce Marketing Cloud, Service Cloud, and eCommerce, with Service Cloud as the system of record for customer management.</p>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>Business Scope</h3>
+                    <ul>
+                        <li>Software reseller with support and maintenance services</li>
+                        <li>Operations across Europe with multiple sales channels</li>
+                        <li>Recently acquired US-based digital services company</li>
+                        <li>Multi-brand strategy with standardized processes and localization</li>
+                        <li>Integration with multiple back-office applications</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Current Challenges</h3>
+                    <ul>
+                        <li>Customer match, merge, and deduplication across systems</li>
+                        <li>Integration with multiple on-premises enterprise applications</li>
+                        <li>Acquired company with different Salesforce configuration</li>
+                        <li>Need for offline mobile functionality for field reps</li>
+                        <li>Complex sharing requirements for invoice records</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">Europe</div>
+                    <div>Primary Market</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">USA</div>
+                    <div>Acquired Market</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Multiple</div>
+                    <div>Enterprise Apps</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7+</div>
+                    <div>Integration Points</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-architecture">
+            <h2>System Integration Architecture</h2>
+            <div class="architecture-grid">
+                <div class="system-card">
+                    <h4>Current Systems</h4>
+                    <ul>
+                        <li><strong>Oracle ERP:</strong> On-premises enterprise resource planning</li>
+                        <li><strong>Custom Order Management:</strong> Home-grown order processing system</li>
+                        <li><strong>Multiple Home-grown Apps:</strong> Various custom applications</li>
+                        <li><strong>Acquired Company Salesforce:</strong> Separate Salesforce org with different configuration</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Salesforce Ecosystem</h4>
+                    <ul>
+                        <li><strong>Service Cloud:</strong> System of record for customer management</li>
+                        <li><strong>Marketing Cloud:</strong> Marketing automation and customer engagement</li>
+                        <li><strong>eCommerce:</strong> Online sales and customer portal</li>
+                        <li><strong>Sales Cloud:</strong> Retail execution solution (planned)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>Customer Data Management</h3>
+                <ul>
+                    <li>Golden record management across multiple enterprise applications</li>
+                    <li>Customer match, merge, and deduplication capabilities</li>
+                    <li>Periodic data enrichment from enterprise applications</li>
+                    <li>Scalable solution to accommodate future brand acquisitions</li>
+                    <li>Integration strategy for maintaining data consistency</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Sales Solution Architecture</h3>
+                <ul>
+                    <li>Retail execution solution for all European regions</li>
+                    <li>Standardized business processes with localization support</li>
+                    <li>Integration with order management system</li>
+                    <li>Integration with other enterprise applications</li>
+                    <li>Org strategy for multi-brand operations</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Mobile Strategy</h3>
+                <ul>
+                    <li>Offline-capable mobile applications for field representatives</li>
+                    <li>Support for operations in all locations and regions</li>
+                    <li>Data synchronization between mobile and Salesforce</li>
+                    <li>Integration with seven additional enterprise applications</li>
+                    <li>Mobile-first strategy for field operations</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Sharing & Security</h3>
+                <ul>
+                    <li>Custom object for invoice management</li>
+                    <li>Dynamic sharing based on lookup field user</li>
+                    <li>Sharing persistence despite record owner changes</li>
+                    <li>Exclusive sharing with current lookup field user</li>
+                    <li>Secure data access control</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="challenge-box">
+            <h4>Key Technical Challenges</h4>
+            <ul>
+                <li><strong>Customer Data Unification:</strong> Complex match/merge logic across disparate systems with different data models</li>
+                <li><strong>Multi-Org Strategy:</strong> Integration between existing Salesforce and acquired company's Salesforce org</li>
+                <li><strong>Offline Mobile Architecture:</strong> Robust offline functionality with reliable data synchronization</li>
+                <li><strong>Enterprise Integration:</strong> Complex integration with 7+ different applications including on-premises systems</li>
+                <li><strong>Golden Record Management:</strong> Real-time data synchronization and conflict resolution</li>
+                <li><strong>Sharing Model Complexity:</strong> Dynamic sharing rules that persist across ownership changes</li>
+                <li><strong>Multi-Brand Scalability:</strong> Architecture that can scale to accommodate future acquisitions</li>
+                <li><strong>Localization Requirements:</strong> Standardized processes with regional customization capabilities</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Architecture Recommendations</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Phase 1</strong>
+                    <p>Customer data unification and golden record management</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 2</strong>
+                    <p>Sales Cloud retail execution solution deployment</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 3</strong>
+                    <p>Mobile application development with offline capabilities</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 4</strong>
+                    <p>Multi-brand integration and scalability enhancement</p>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-tag">Salesforce Service Cloud</span>
+                <span class="tech-tag">Salesforce Marketing Cloud</span>
+                <span class="tech-tag">Salesforce Sales Cloud</span>
+                <span class="tech-tag">Mobile SDK</span>
+                <span class="tech-tag integration-badge">MuleSoft</span>
+                <span class="tech-tag">Heroku</span>
+                <span class="tech-tag">Lightning Web Components</span>
+                <span class="tech-tag mobile-badge">Offline Mobile</span>
+                <span class="tech-tag">Data Management</span>
+                <span class="tech-tag">Multi-Org Strategy</span>
+            </div>
+        </div>
+
+        <div class="scenario-overview">
+            <h2>Integration Strategy</h2>
+            <div class="user-types">
+                <div class="user-card">
+                    <h4>Field Representatives</h4>
+                    <p>Mobile app users requiring offline functionality. Need access to customer data, sales tools, and order management capabilities while working in various locations.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Sales Teams</h4>
+                    <p>Using retail execution solution across European regions. Require standardized processes with localized customization.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Customer Service</h4>
+                    <p>Managing customer relationships through Service Cloud. Need access to unified customer data and invoice management.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Enterprise Application Users</h4>
+                    <p>Users of Oracle ERP, order management, and other back-office systems requiring access to golden customer records.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Critical Success Factors</h4>
+            <ul>
+                <li><strong>Data Quality:</strong> Implement robust data quality rules and validation for customer unification</li>
+                <li><strong>Integration Architecture:</strong> Design scalable integration patterns for enterprise application connectivity</li>
+                <li><strong>Mobile Performance:</strong> Ensure optimal performance and reliability of offline mobile applications</li>
+                <li><strong>Security Model:</strong> Implement secure and flexible sharing mechanisms for invoice records</li>
+                <li><strong>Change Management:</strong> Plan for organizational change as processes are standardized across regions</li>
+                <li><strong>Scalability Planning:</strong> Design architecture to easily accommodate future brand acquisitions</li>
+            </ul>
+        </div>
+
+        <div class="footer-note">
+            This scenario represents a complex digital transformation requiring sophisticated customer data management, 
+            multi-system integration, mobile strategy, and organizational change management. The solution must balance 
+            standardization with localization, offline capabilities with real-time synchronization, and current needs 
+            with future scalability requirements.
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            
+            requirementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

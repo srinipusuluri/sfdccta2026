@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packt Online Wizz - Salesforce Technical Architect Scenario</title>
+    <style>
+        :root {
+            --primary-color: #0ea5e9;
+            --secondary-color: #3b82f6;
+            --accent-color: #f59e0b;
+            --text-color: #333;
+            --bg-color: #f0f9ff;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --ecommerce-color: #8b5cf6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .scenario-overview {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-overview h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: #e0f2fe;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #dbeafe;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #bfdbfe;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .process-flow {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f0f9ff;
+            border-radius: 12px;
+            border-left: 4px solid var(--success-color);
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            width: 2px;
+            height: 20px;
+            background-color: #ddd;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            background: var(--success-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .step-content h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        .step-content p {
+            margin: 0 0 1rem 0;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card h3::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .system-architecture {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-card {
+            background: #fffbeb;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .system-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #92400e;
+        }
+
+        .highlight-box {
+            background: #dbeafe;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0369a1;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .user-card {
+            background: #ecfdf5;
+            border: 1px solid #bfgfd7;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .user-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #065f46;
+        }
+
+        .challenge-box {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .challenge-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #b91c1c;
+        }
+
+        .integration-badge {
+            background: var(--warning-color);
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .ecommerce-badge {
+            background: var(--ecommerce-color);
+            color: white;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f0f9ff;
+            border-radius: 8px;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-number {
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Packt Online Wizz (POZ)</h1>
+        <p>Salesforce Certified Technical Architect - Sample Review Board Scenario</p>
+    </header>
+
+    <div class="container">
+        <div class="scenario-overview">
+            <h2>Project Overview</h2>
+            <p><strong>Packt Online Wizz (POZ)</strong> is a major online shopping portal with over 100,000 traders offering 2M+ products across 150 categories. With 5M+ daily visitors and 150,000 daily orders, POZ is transforming its customer service and support operations through Salesforce to enhance the consumer and trader experience while maintaining high performance at scale.</p>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>Business Scale</h3>
+                    <ul>
+                        <li>100,000+ traders on platform</li>
+                        <li>2M+ unique products across 150 categories</li>
+                        <li>5M+ daily website visitors</li>
+                        <li>150,000 daily orders (avg. 5 items per order)</li>
+                        <li>3M registered users</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Support Operations</h3>
+                    <ul>
+                        <li>2,000 support agents + 100 managers</li>
+                        <li>24/7 global support center</li>
+                        <li>20,000 cases handled daily</li>
+                        <li>Team structure: 20 agents per manager</li>
+                        <li>Multi-channel support (phone, email)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">100K+</div>
+                    <div>Traders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2M+</div>
+                    <div>Products</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5M+</div>
+                    <div>Daily Visitors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">150K</div>
+                    <div>Daily Orders</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="process-flow">
+            <h2>E-commerce Support Lifecycle</h2>
+            
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Consumer Self-Service</h3>
+                    <p>Anonymous or registered users place orders → Self-service portal for ticket creation → Rich FAQ system for case deflection → Purchase history access for 4 years → Product review submission and viewing</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Anonymous and registered user support</li>
+                            <li>Self-service ticket creation</li>
+                            <li>Comprehensive FAQ system for deflection</li>
+                            <li>4-year purchase history for registered users</li>
+                            <li>Public product review system</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Support Agent 360° View</h3>
+                    <p>Agents access consumer 360° view → Order history (4 years) → Case history (4 years) → Order returns → Product reviews → Consumer value indicator calculation</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Complete consumer profile view</li>
+                            <li>4-year order and case history</li>
+                            <li>Order returns tracking</li>
+                            <li>Consumer value indicator with social media influence</li>
+                            <li>Real-time data access for agents</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Trader Portal & Management</h3>
+                    <p>Traders log into portal → View customer purchase history (4 years) → Access pending orders → Receive email notifications for new orders → Submit support tickets for payments and inventory</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Trader-specific portal access</li>
+                            <li>4-year customer purchase history</li>
+                            <li>Real-time order notifications</li>
+                            <li>Corporate email integration</li>
+                            <li>Trader support ticket system</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Order Fulfillment & Commission</h3>
+                    <p>Orders fulfilled by POZ or traders → Automatic commission calculation → Bank account processing → Payment to traders → Integration with ERP for billing and inventory</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Flexible fulfillment options</li>
+                            <li>Automated commission calculation</li>
+                            <li>Bank account management for 100K+ traders</li>
+                            <li>ERP integration for billing and inventory</li>
+                            <li>2-week fulfillment SLA</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Analytics & Reporting</h3>
+                    <p>Management dashboards for performance tracking → Item sales across categories → Return analysis → Weekly value reporting → Historical trend analysis</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Executive dashboards and reports</li>
+                            <li>Category-wise performance tracking</li>
+                            <li>Return rate analysis</li>
+                            <li>Weekly sales value reporting</li>
+                            <li>Historical trend analysis capabilities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-architecture">
+            <h2>System Integration Architecture</h2>
+            <div class="architecture-grid">
+                <div class="system-card">
+                    <h4>Current Systems</h4>
+                    <ul>
+                        <li><strong>Global ERP:</strong> Billing, inventory management, order returns</li>
+                        <li><strong>Item Master:</strong> Bespoke application for product catalog</li>
+                        <li><strong>Custom Website:</strong> AWS-hosted e-commerce platform</li>
+                        <li><strong>Legacy Complaint System:</strong> 200M+ records requiring migration</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Salesforce Ecosystem</h4>
+                    <ul>
+                        <li><strong>Service Cloud:</strong> Customer support and case management</li>
+                        <li><strong>Community Cloud:</strong> Consumer and trader portals</li>
+                        <li><strong>Commerce Cloud:</strong> E-commerce integration</li>
+                        <li><strong>Marketing Cloud:</strong> Email notifications and communications</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Integration Layer</h4>
+                    <ul>
+                        <li><strong>MuleSoft:</strong> Middleware for system integration</li>
+                        <li><strong>Social Media APIs:</strong> Daily influence factor updates from 3 providers</li>
+                        <li><strong>Payment Gateways:</strong> PayPal, credit card processing</li>
+                        <li><strong>Bank Integration:</strong> Automated payment processing for traders</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>Consumer Experience</h3>
+                <ul>
+                    <li>Anonymous and registered user support</li>
+                    <li>Self-service ticket creation and management</li>
+                    <li>Rich FAQ system for case deflection</li>
+                    <li>4-year purchase history access for registered users</li>
+                    <li>Product review system (publicly visible)</li>
+                    <li>Multi-payment method support (PayPal, credit cards)</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Support Agent Capabilities</h3>
+                <ul>
+                    <li>360° consumer view with complete history</li>
+                    <li>4-year order and case history access</li>
+                    <li>Order returns tracking and management</li>
+                    <li>Consumer value indicator with social media influence</li>
+                    <li>Real-time data access for efficient case resolution</li>
+                    <li>Team-based case management (20 agents per manager)</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Trader Portal</h3>
+                <ul>
+                    <li>Secure login for 100K+ traders</li>
+                    <li>4-year customer purchase history access</li>
+                    <li>Real-time pending order dashboard</li>
+                    <li>Automated email notifications for new orders</li>
+                    <li>Corporate email address integration</li>
+                    <li>Trader-specific support ticket system</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Business Intelligence</h3>
+                <ul>
+                    <li>Executive dashboards for performance tracking</li>
+                    <li>Category-wise sales analysis</li>
+                    <li>Return rate and trend analysis</li>
+                    <li>Weekly value reporting across time periods</li>
+                    <li>Historical data analysis capabilities</li>
+                    <li>Real-time metrics for operational decisions</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>System Integration</h3>
+                <ul>
+                    <li>ERP integration for billing and inventory</li>
+                    <li>Item master synchronization</li>
+                    <li>Legacy system migration (200M+ records)</li>
+                    <li>Social media API integration for influence factors</li>
+                    <li>Payment gateway integration</li>
+                    <li>Bank account management for automated payments</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Performance & Scalability</h3>
+                <ul>
+                    <li>Handle 5M+ daily visitors</li>
+                    <li>Process 150K+ daily orders</li>
+                    <li>Manage 20K+ daily support cases</li>
+                    <li>Support 100K+ trader accounts</li>
+                    <li>Store 2M+ product catalog</li>
+                    <li>Ensure sub-second response times for critical operations</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="scenario-overview">
+            <h2>User Types & Access Matrix</h2>
+            <div class="user-types">
+                <div class="user-card">
+                    <h4>Anonymous Consumers</h4>
+                    <p>Can browse products, place orders, access public reviews and FAQs. Limited support access.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Registered Consumers</h4>
+                    <p>Full access to purchase history (4 years), product reviews, self-service support, and order tracking.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Support Agents</h4>
+                    <p>Access to consumer 360° view, case management, order history, and consumer value indicators.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Support Managers</h4>
+                    <p>Team management, case oversight, performance metrics, and escalated case resolution.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Traders</h4>
+                    <p>Access to customer purchase history, order management, payment tracking, and support tickets.</p>
+                </div>
+                <div class="user-card">
+                    <h4>POZ Management</h4>
+                    <p>Executive dashboards, business intelligence, performance analytics, and strategic reporting.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="challenge-box">
+            <h4>Key Technical Challenges</h4>
+            <ul>
+                <li><strong>Massive Scale:</strong> 5M+ daily visitors, 150K+ daily orders, 20K+ daily cases</li>
+                <li><strong>Legacy Migration:</strong> 200M+ records from custom complaint system</li>
+                <li><strong>Real-time Performance:</strong> Sub-second response times for critical operations</li>
+                <li><strong>Complex Integrations:</strong> ERP, item master, payment gateways, social media APIs</li>
+                <li><strong>Consumer Value Calculation:</strong> Real-time social media influence factor integration</li>
+                <li><strong>Trader Management:</strong> 100K+ traders with bank account and notification management</li>
+                <li><strong>Multi-channel Support:</strong> 24/7 operations with 2,100 support staff</li>
+                <li><strong>Data Volume:</strong> 4-year history retention for orders, cases, and reviews</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Architecture Recommendations</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Phase 1</strong>
+                    <p>Service Cloud implementation and legacy system migration</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 2</strong>
+                    <p>Consumer and trader community portals</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 3</strong>
+                    <p>Advanced analytics and business intelligence</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 4</strong>
+                    <p>Performance optimization and scalability enhancements</p>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-tag">Salesforce Service Cloud</span>
+                <span class="tech-tag">Salesforce Community Cloud</span>
+                <span class="tech-tag">Salesforce Commerce Cloud</span>
+                <span class="tech-tag">MuleSoft Integration</span>
+                <span class="tech-tag integration-badge">ERP Integration</span>
+                <span class="tech-tag">Performance Optimization</span>
+                <span class="tech-tag">Data Migration</span>
+                <span class="tech-tag ecommerce-badge">E-commerce</span>
+                <span class="tech-tag">Analytics</span>
+                <span class="tech-tag">Scalability</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            This scenario represents a high-volume e-commerce platform requiring sophisticated customer service, 
+            massive scale handling, complex integrations, and real-time performance. The solution must balance 
+            consumer experience with operational efficiency, support massive data volumes, and integrate seamlessly 
+            with existing enterprise systems while maintaining sub-second response times.
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            
+            requirementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Safety Technologies - Salesforce Technical Architect Scenario</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #ef4444;
+            --text-color: #333;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --emergency-color: #dc2626;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .scenario-overview {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-overview h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #e0f2fe;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #bae6fd;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .process-flow {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f1f5f9;
+            border-radius: 12px;
+            border-left: 4px solid var(--success-color);
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            width: 2px;
+            height: 20px;
+            background-color: #ddd;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            background: var(--success-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .step-content h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        .step-content p {
+            margin: 0 0 1rem 0;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card h3::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .system-architecture {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-card {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .system-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #c2410c;
+        }
+
+        .highlight-box {
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #92400e;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .user-card {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .user-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0369a1;
+        }
+
+        .challenge-box {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .challenge-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #b91c1c;
+        }
+
+        .emergency-badge {
+            display: inline-block;
+            background: var(--emergency-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .integration-badge {
+            background: var(--warning-color);
+            color: #333;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-number {
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Universal Safety Technologies (UST)</h1>
+        <p>Salesforce Certified Technical Architect - Sample Review Board Scenario</p>
+    </header>
+
+    <div class="container">
+        <div class="scenario-overview">
+            <h2>Project Overview</h2>
+            <p><strong>Universal Safety Technologies (UST)</strong> is a leading provider of safety and security systems to commercial customers across the U.S. and Canada. With 150 offices across 15 regions, they protect people, property, and assets from fire and theft through system design, installation, monitoring, and maintenance services.</p>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>Business Scope</h3>
+                    <ul>
+                        <li>150 offices across 15 regions in U.S. and Canada</li>
+                        <li>100,000 commercial customers (10% annual growth expected)</li>
+                        <li>2 locations per customer on average</li>
+                        <li>50-100 monitoring/fire suppression devices per location</li>
+                        <li>Expected growth: 200,000+ devices per location within 5 years</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Current Challenges</h3>
+                    <ul>
+                        <li>Multiple legacy systems from acquisitions not well integrated</li>
+                        <li>Three separate monitoring systems with geographical overlap</li>
+                        <li>Separate ERP systems for U.S. and Canada with different processes</li>
+                        <li>Manual processes causing additional work for employees</li>
+                        <li>Disconnected systems preventing unified customer experience</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">3K</div>
+                    <div>System Specialists</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">500</div>
+                    <div>Support Representatives</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6K</div>
+                    <div>Contractors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">700K</div>
+                    <div>Customer Contacts</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="process-flow">
+            <h2>Safety System Lifecycle</h2>
+            
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Sales & Design Process</h3>
+                    <p>Prospective customer inquiry → Support representative pre-qualification → Site visit scheduling → System specialist site visit with mobile data capture → Preliminary estimate creation → Customer collaboration via Salesforce → Design plan creation with 100MB+ files → Customer digital signature → Financial data collection → Manager approval workflow</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Multi-channel lead capture (phone, website forms)</li>
+                            <li>Mobile site visit with GPS, photos, and video capture</li>
+                            <li>Large file management (100MB+ design documents)</li>
+                            <li>Social media authentication (Facebook, Twitter, LinkedIn)</li>
+                            <li>Multi-level approval workflow based on installation cost</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Contracting & Installation Process</h3>
+                    <p>Contractor selection → Document sharing and collaboration → Contractor review and acceptance → Online contracting agreement → Order generation → ERP integration for fulfillment → Device installation with online monitoring connection → Installation completion and invoicing</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Contractor provisioning and access management</li>
+                            <li>Real-time ERP integration for order management</li>
+                            <li>Automatic device record creation during installation</li>
+                            <li>SMS and email notifications for order arrival</li>
+                            <li>Online contracting agreement with digital signature</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Scheduled Maintenance Process</h3>
+                    <p>Maintenance schedule setup → Automated service order creation → Service representative notification → On-site maintenance completion → Mobile status updates → Real-time ERP synchronization</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Twice-yearly maintenance scheduling per location</li>
+                            <li>Automated service order creation in ERP</li>
+                            <li>Mobile maintenance completion updates</li>
+                            <li>Real-time status synchronization with ERP</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Monitoring & Issue Management</h3>
+                    <p>Issue detection (monitoring systems, customer reports, support) → Automatic task creation → Customer status assessment → Work order generation → Service scheduling → Issue resolution tracking</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Real-time API integration with monitoring systems</li>
+                            <li>Mobile barcode scanning for device identification</li>
+                            <li>Geographic and expertise-based issue routing</li>
+                            <li>20 issues per location annually (50% require work orders)</li>
+                            <li>Emergency services integration (fire, police)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-architecture">
+            <h2>System Integration Architecture</h2>
+            <div class="architecture-grid">
+                <div class="system-card">
+                    <h4>Legacy Systems</h4>
+                    <ul>
+                        <li><strong>3 Monitoring Systems:</strong> Legacy systems from acquisitions, geographical overlap</li>
+                        <li><strong>2 ERP Systems:</strong> Separate U.S. and Canada implementations with different processes</li>
+                        <li><strong>1 CRM System:</strong> Lead capture and order data (to be retired)</li>
+                        <li><strong>Design Tool:</strong> Browser-based layout tool creating PDF files</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Integration Requirements</h4>
+                    <ul>
+                        <li>API integration with all monitoring systems for real-time events</li>
+                        <li>Bi-directional ERP integration for orders and service management</li>
+                        <li>Active Directory integration for internal user SSO</li>
+                        <li>Contractor credential management within Salesforce</li>
+                        <li>Public website integration for lead capture</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>Business Process Requirements</h3>
+                <ul>
+                    <li>Multi-channel lead capture with intelligent routing</li>
+                    <li>Mobile site visit with GPS, media capture, and preliminary estimates</li>
+                    <li>Large file management for design documents (100MB+)</li>
+                    <li>Customer collaboration and digital signature workflows</li>
+                    <li>Contractor selection and online agreement management</li>
+                    <li>Real-time ERP integration for order and service management</li>
+                    <li>Automatic device record creation during installation</li>
+                    <li>Barcode scanning for device identification and issue tracking</li>
+                    <li>Emergency services integration with monitoring systems</li>
+                    <li>Multi-level approval workflows based on financial thresholds</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>System Integration Requirements</h3>
+                <ul>
+                    <li>Real-time API integration with 3 monitoring systems</li>
+                    <li>Bi-directional integration with 2 ERP systems (U.S. and Canada)</li>
+                    <li>Active Directory integration for internal user SSO</li>
+                    <li>Contractor provisioning and credential management</li>
+                    <li>Public website integration for lead capture</li>
+                    <li>Mobile application integration for field operations</li>
+                    <li>Barcode scanning integration for device management</li>
+                    <li>SMS and email notification system integration</li>
+                    <li>File storage and sharing integration for large design documents</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Security & Access Requirements</h3>
+                <ul>
+                    <li>Regional data isolation for system specialists</li>
+                    <li>Office-level data sharing for specialists within same office</li>
+                    <li>Manager access to all data within their responsibility area</li>
+                    <li>Contractor access limited to assigned customer locations</li>
+                    <li>Customer contact access limited to their own data</li>
+                    <li>Account hierarchy support for multi-location customers</li>
+                    <li>Geographic restrictions for support representatives</li>
+                    <li>Financial data access restrictions for non-managerial roles</li>
+                    <li>Facebook, Twitter, LinkedIn authentication for customers</li>
+                    <li>Native credential management for contractors</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Reporting & Analytics Requirements</h3>
+                <ul>
+                    <li>Sales activity and schedule reporting by user access level</li>
+                    <li>Device monitoring event reporting by geography and device type</li>
+                    <li>Ad-hoc trending reports for monitoring activity</li>
+                    <li>Customer issue tracking and status reporting</li>
+                    <li>Live public website reports for monitoring events and installations</li>
+                    <li>Customer type and installed device type analysis</li>
+                    <li>Responsible specialist performance metrics</li>
+                    <li>Real-time feedback for ERP integration success/failure</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="scenario-overview">
+            <h2>User Types & Access Matrix</h2>
+            <div class="user-types">
+                <div class="user-card">
+                    <h4>System Specialists (3,000)</h4>
+                    <p>Customer meetings, system design, installation supervision, maintenance. Office-based with regional access and customer financial data restrictions.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Support Representatives (500)</h4>
+                    <p>Lead pre-qualification, customer support, issue management. Service center-based with geographic restrictions and no financial data access.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Managers (180)</h4>
+                    <p>Office, regional, and headquarters management. Full access to data within their responsibility areas including financial information.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Contractors (6,000)</h4>
+                    <p>Installation services under supervision. Project-specific access with no financial data access. Native credential management required.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Primary Customer Contacts (200K)</h4>
+                    <p>Main point of contact per location. Full access to their location's data including issue submission and tracking.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Secondary Customer Contacts (500K)</h4>
+                    <p>Additional contacts per location. Limited access focused on issue submission and tracking.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="challenge-box">
+            <h4>Key Technical Challenges</h4>
+            <ul>
+                <li><strong>Legacy System Integration:</strong> Three monitoring systems with geographical overlap and data conflicts</li>
+                <li><strong>Multi-Country Compliance:</strong> Different regulatory requirements for U.S. and Canada ERP systems</li>
+                <li><strong>Large File Management:</strong> Design documents up to 100MB+ with collaborative access</li>
+                <li><strong>Real-time Integration:</strong> High-volume API calls for monitoring events and device installations</li>
+                <li><strong>Mobile Offline Capability:</strong> Field operations requiring offline functionality with sync</li>
+                <li><strong>Barcode Scanning:</strong> Mobile device integration for device identification</li>
+                <li><strong>Emergency Services Integration:</strong> Critical system requiring high availability and performance</li>
+                <li><strong>Geographic Data Isolation:</strong> Complex sharing rules for multi-region operations</li>
+                <li><strong>Contractor Management:</strong> 6,000 external users with automated provisioning</li>
+                <li><strong>Multi-System SSO:</strong> Active Directory integration across diverse system landscape</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Project Timeline & Phases</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Phase 1</strong>
+                    <p>Replace legacy CRM and integrate monitoring systems</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 2</strong>
+                    <p>ERP integration for sales, installation, and maintenance</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 3</strong>
+                    <p>Customer portal and contractor management</p>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-tag">Salesforce Sales Cloud</span>
+                <span class="tech-tag">Service Cloud</span>
+                <span class="tech-tag">Community Cloud</span>
+                <span class="tech-tag">Mobile SDK</span>
+                <span class="tech-tag integration-badge">MuleSoft</span>
+                <span class="tech-tag">Heroku</span>
+                <span class="tech-tag">Lightning Web Components</span>
+                <span class="tech-tag">File Management</span>
+                <span class="tech-tag">IoT Integration</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            This scenario represents a complex multinational Salesforce implementation requiring sophisticated 
+            integration with critical safety systems, multi-country compliance, large file management, and a diverse 
+            user base. The solution must balance emergency system reliability with user experience, real-time 
+            integration with performance, and complex business processes with regulatory compliance.
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            
+            requirementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

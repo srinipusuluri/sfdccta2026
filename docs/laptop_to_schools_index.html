@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptops to Schools - Salesforce Technical Architect Scenario</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .scenario-overview {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-overview h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card h3::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .process-flow {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .step-number {
+            background: var(--secondary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .user-card {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #bbdefb;
+        }
+
+        .user-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #856404;
+        }
+
+        .tech-considerations {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .tech-considerations h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0c5460;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Laptops to Schools (L2S)</h1>
+        <p>Salesforce Certified Technical Architect - Sample Review Board Scenario</p>
+    </header>
+
+    <div class="container">
+        <div class="scenario-overview">
+            <h2>Project Overview</h2>
+            <p><strong>Laptops to Schools (L2S)</strong> is a non-profit organization that receives donated laptops from corporations and allocates them to over 2,000 schools worldwide or sells them to third-party recycling companies.</p>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>Organization Structure</h3>
+                    <ul>
+                        <li>50 offices across the United States and Europe</li>
+                        <li>12 country-based regions</li>
+                        <li>2 shipping and receiving hubs (Denver, Paris)</li>
+                        <li>5,000 corporate donors (avg. 300 laptops/month)</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Current Challenges</h3>
+                    <ul>
+                        <li>Disconnected systems causing data inconsistencies</li>
+                        <li>Manual processes introducing errors</li>
+                        <li>Manual CSV imports with inconsistent formats</li>
+                        <li>Manual allocation processes with potential for errors</li>
+                        <li>Need for automation and scalability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="process-flow">
+            <h2>Laptop Donation & Allocation Process Flow</h2>
+            
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div>
+                    <h3>School Application Process</h3>
+                    <p>Schools download PDF application, fill in requirements (number of laptops, students, classes, software needs), scan and email with supporting documentation.</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div>
+                    <h3>Corporate Donation Intake</h3>
+                    <p>Corporations send CSV files with laptop details (PC/MAC, model, OS, serial numbers). DCs manually import to inventory system and create shipping records.</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div>
+                    <h3>Hub Intake & PII Check</h3>
+                    <p>IT Specialists check laptops for PII data. If found, flag record and notify Security Team via email with laptop details.</p>
+                    <div class="highlight-box">
+                        <h4>PII Handling Process</h4>
+                        <ul>
+                            <li>Security Team reviews PII files and emails corporation</li>
+                            <li>Corporation chooses: ship hard drive back or delete files</li>
+                            <li>5-day response window, then 24-hour deletion window</li>
+                            <li>Auto-escalation to Security Team manager if not resolved</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div>
+                    <h3>Laptop Evaluation & Designation</h3>
+                    <p>IT Specialists add technical details (manufacture date, processor, memory, hard drive). Designate for schools or recycling based on specs.</p>
+                    <div class="tech-considerations">
+                        <h4>Technical Considerations</h4>
+                        <ul>
+                            <li>Real-time monetary value calculation via government web service</li>
+                            <li>Automatic assignment to ACs based on workload</li>
+                            <li>Integration with inventory system for real-time updates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">5</div>
+                <div>
+                    <h3>Allocation Process</h3>
+                    <p><strong>School Allocation:</strong> Match school requirements with laptop specs. Manager approval required for schools receiving >500 laptops/year.</p>
+                    <p><strong>Recycling Allocation:</strong> Show historical payment data for recycling companies. Recommend top 3 based on rates.</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">6</div>
+                <div>
+                    <h3>Shipping & Setup</h3>
+                    <p>Automate shipping record creation, send allocation letters in local language, assign volunteers for setup, track software installation and licenses.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>Business Process Requirements</h3>
+                <ul>
+                    <li>Automate manual CSV import process</li>
+                    <li>Real-time integration with inventory system</li>
+                    <li>PII detection and handling workflow</li>
+                    <li>Automated laptop allocation based on specs</li>
+                    <li>Multi-language document generation</li>
+                    <li>Volunteer management and performance tracking</li>
+                    <li>Mobile check-in for volunteers</li>
+                    <li>Software license tracking</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>System Integration Requirements</h3>
+                <ul>
+                    <li>Inventory system integration (system of record for schools/recyclers)</li>
+                    <li>Shipping fulfillment system integration</li>
+                    <li>Cloud storage system for training videos and software</li>
+                    <li>Government web service for laptop valuation</li>
+                    <li>Corporate asset management system integration (for large donors)</li>
+                    <li>Active Directory integration for internal users</li>
+                    <li>Social media authentication for external users</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Security & Access Requirements</h3>
+                <ul>
+                    <li>Corporation isolation (cannot see each other's records)</li>
+                    <li>Restricted access to tax donation amounts</li>
+                    <li>PII data access limited to Security Team and managers</li>
+                    <li>DCs can only see donations in their region</li>
+                    <li>Recycling ACs only see recycling-related data</li>
+                    <li>Schools only see their own allocations</li>
+                    <li>Volunteer access limited to assigned schools</li>
+                    <li>Automatic provisioning/de-provisioning via Active Directory</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Reporting & Analytics Requirements</h3>
+                <ul>
+                    <li>Corporate dashboard showing top 10 donors by region</li>
+                    <li>School history report with allocation details</li>
+                    <li>Software license expiration tracking</li>
+                    <li>Trend report for donations by quarter over 5 years</li>
+                    <li>Recycling company payment analysis</li>
+                    <li>Volunteer performance metrics</li>
+                    <li>Laptop allocation optimization reports</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="scenario-overview">
+            <h2>User Types & Access</h2>
+            <div class="user-types">
+                <div class="user-card">
+                    <h4>L2S Donation Coordinators (DCs)</h4>
+                    <p>Manage laptop donations, work with corporations, arrange shipping. Regional access only.</p>
+                </div>
+                <div class="user-card">
+                    <h4>L2S IT Specialists</h4>
+                    <p>Document laptop details at hubs, handle PII detection and laptop evaluation.</p>
+                </div>
+                <div class="user-card">
+                    <h4>L2S Security Team</h4>
+                    <p>Handle PII data on laptops, communicate with corporations about data handling.</p>
+                </div>
+                <div class="user-card">
+                    <h4>School Allocation Coordinators (ACs)</h4>
+                    <p>Manage allocation of laptops to schools, match requirements with available laptops.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Recycling Allocation Coordinators (ACs)</h4>
+                    <p>Manage allocation of laptops to recycling companies, analyze payment rates.</p>
+                </div>
+                <div class="user-card">
+                    <h4>L2S Managers</h4>
+                    <p>Oversee DCs and ACs for specific regions, approve large allocations.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Volunteers</h4>
+                    <p>Set up laptops at schools, install software, track licenses, provide feedback.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Virtual Experts</h4>
+                    <p>Support schools and students with software issues, participate in forums.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Key Technical Challenges</h4>
+            <ul>
+                <li><strong>Data Migration:</strong> Clean up duplicate schools and recycling companies from inventory system</li>
+                <li><strong>Real-time Integration:</strong> Maintain synchronization between Salesforce and inventory system</li>
+                <li><strong>Complex Business Logic:</strong> Laptop allocation algorithm based on multiple criteria</li>
+                <li><strong>Multi-language Support:</strong> Documents and communications in local languages</li>
+                <li><strong>Mobile Functionality:</strong> Volunteer check-in and software tracking on mobile devices</li>
+                <li><strong>Security Model:</strong> Complex sharing rules and field-level security</li>
+                <li><strong>External Integrations:</strong> Multiple external systems with different APIs and protocols</li>
+            </ul>
+        </div>
+
+        <div class="footer-note">
+            This scenario represents a complex Salesforce implementation requiring integration with multiple legacy systems, 
+            sophisticated business logic, and a diverse user base with varying access requirements. The solution must 
+            balance automation with compliance, scalability with user experience, and integration complexity with maintainability.
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            
+            requirementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

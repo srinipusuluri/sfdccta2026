@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packt Visiting Angels - Salesforce Technical Architect Scenario</title>
+    <style>
+        :root {
+            --primary-color: #06b6d4;
+            --secondary-color: #22d3ee;
+            --accent-color: #f59e0b;
+            --text-color: #333;
+            --bg-color: #f0f9ff;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --healthcare-color: #8b5cf6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .scenario-overview {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-overview h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: #e0f2fe;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #dbeafe;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #bfdbfe;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .process-flow {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f0f9ff;
+            border-radius: 12px;
+            border-left: 4px solid var(--success-color);
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            width: 2px;
+            height: 20px;
+            background-color: #ddd;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            background: var(--success-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .step-content h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        .step-content p {
+            margin: 0 0 1rem 0;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card h3::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .system-architecture {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-card {
+            background: #fffbeb;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .system-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #92400e;
+        }
+
+        .highlight-box {
+            background: #dbeafe;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0369a1;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .user-card {
+            background: #ecfdf5;
+            border: 1px solid #bfgfd7;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .user-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #065f46;
+        }
+
+        .challenge-box {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .challenge-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #b91c1c;
+        }
+
+        .integration-badge {
+            background: var(--warning-color);
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .healthcare-badge {
+            background: var(--healthcare-color);
+            color: white;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f0f9ff;
+            border-radius: 8px;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-number {
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Packt Visiting Angels (PVA)</h1>
+        <p>Salesforce Certified Technical Architect - Sample Review Board Scenario</p>
+    </header>
+
+    <div class="container">
+        <div class="scenario-overview">
+            <h2>Project Overview</h2>
+            <p><strong>Packt Visiting Angels (PVA)</strong> is a home clinical trial company operating across five European countries (UK, France, Germany, Italy, Netherlands). They bridge the gap between Clinical Research Organizations (CROs) and clinical trial volunteers, providing home visits and site nurse services. PVA is implementing Salesforce to automate their sales process, contract management, and nurse scheduling while ensuring compliance with European data regulations and multi-currency support.</p>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>Operational Scope</h3>
+                    <ul>
+                        <li>5 European countries (UK, France, Germany, Italy, Netherlands)</li>
+                        <li>Home clinical trial services and site nurse management</li>
+                        <li>High-value deals (€5M+ threshold)</li>
+                        <li>Multi-channel lead generation (web forms, third-party, manual)</li>
+                        <li>Rapid business growth requiring automation</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Business Process</h3>
+                    <ul>
+                        <li>Marketing team qualifies leads from multiple sources</li>
+                        <li>Sales operations team manages high-value deals</li>
+                        <li>Automated quote and contract generation</li>
+                        <li>Multi-language contract support</li>
+                        <li>Optimized nurse scheduling and route planning</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div>European Countries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">€5M+</div>
+                    <div>High-Value Deal Threshold</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div>Lead Generation Channels</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div>Currencies (EUR/GBP)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="process-flow">
+            <h2>Clinical Trial Sales & Operations Lifecycle</h2>
+            
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Lead Management & Deduplication</h3>
+                    <p>Leads gathered via web forms, third-party providers, and manual creation → Automatic deduplication (company, drug, country) → Geographic assignment to country marketing teams → Multi-stage qualification process with required activities</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Unique lead validation per company, drug, and country</li>
+                            <li>Automatic geographic assignment based on country</li>
+                            <li>Multi-stage lead qualification workflow</li>
+                            <li>Activity completion tracking at each stage</li>
+                            <li>Lead-to-opportunity conversion automation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Sales Operations & Quote Management</h3>
+                    <p>Opportunity assignment to sales operations agent → Quote creation and negotiation → Contract generation from opportunity data → Multi-language contract support → Online signature workflow</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Automatic opportunity assignment to sales team</li>
+                            <li>Quote creation and negotiation capabilities</li>
+                            <li>Contract generation from opportunity information</li>
+                            <li>Local language contract presentation</li>
+                            <li>Online signature workflow integration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Contract Management & Approval</h3>
+                    <p>Contract data validation → Terms and conditions selection → Client signature request → Contract activation upon signing → Opportunity status update to closed-won</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Contract data accuracy validation</li>
+                            <li>Terms and conditions management</li>
+                            <li>Multi-language contract support</li>
+                            <li>Electronic signature workflow</li>
+                            <li>Automatic opportunity status updates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Project Creation & Nurse Assignment</h3>
+                    <p>Automatic project creation from closed-won opportunities → Nurse assignment based on location and skills → Daily optimized visit scheduling → Route optimization for maximum site visits</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Automatic project creation from opportunities</li>
+                            <li>Country-specific nurse access control</li>
+                            <li>Optimized daily visit scheduling</li>
+                            <li>Route optimization for efficiency</li>
+                            <li>Skill and location-based nurse assignment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Security & Data Management</h3>
+                    <p>Opportunity field locking after closure → 7-day description edit window for owners → Complete field locking after 7 days → High-value deal loss notifications → Follow-up task creation for managers</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Opportunity field locking for all users except admins</li>
+                            <li>7-day description edit window for opportunity owners</li>
+                            <li>Complete field locking after 7 days</li>
+                            <li>High-value deal loss notifications to managers</li>
+                            <li>Follow-up task creation with 10-day due date</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-architecture">
+            <h2>System Integration Architecture</h2>
+            <div class="architecture-grid">
+                <div class="system-card">
+                    <h4>Current Systems</h4>
+                    <ul>
+                        <li><strong>Web Forms:</strong> Lead generation from company website</li>
+                        <li><strong>Third-party Providers:</strong> External lead sources</li>
+                        <li><strong>Manual Lead Creation:</strong> Marketing team input</li>
+                        <li><strong>Existing CRM:</strong> Basic opportunity and contract management</li>
+                        <li><strong>Scheduling Tools:</strong> Manual nurse scheduling and route planning</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Salesforce Ecosystem</h4>
+                    <ul>
+                        <li><strong>Sales Cloud:</strong> Lead, opportunity, and quote management</li>
+                        <li><strong>Service Cloud:</strong> Contract management and client communication</li>
+                        <li><strong>Community Cloud:</strong> Nurse portal and project access</li>
+                        <li><strong>Marketing Cloud:</strong> Lead nurturing and client communication</li>
+                        <li><strong>CPQ (Configure, Price, Quote):</strong> Advanced quote and contract generation</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Integration & Compliance</h4>
+                    <ul>
+                        <li><strong>Electronic Signature:</strong> DocuSign or Adobe Sign integration</li>
+                        <li><strong>Multi-currency:</strong> EUR and GBP with dated exchange rates</li>
+                        <li><strong>Multi-language:</strong> Contract and communication localization</li>
+                        <li><strong>Route Optimization:</strong> GIS integration for nurse scheduling</li>
+                        <li><strong>GDPR Compliance:</strong> European data protection requirements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>Lead Management</h3>
+                <ul>
+                    <li>Unique lead validation (one per company, drug, country)</li>
+                    <li>Automatic geographic assignment to country teams</li>
+                    <li>Multi-channel lead source tracking</li>
+                    <li>Multi-stage qualification workflow</li>
+                    <li>Activity completion requirements at each stage</li>
+                    <li>Automatic lead-to-opportunity conversion</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Sales Operations</h3>
+                <ul>
+                    <li>Automatic opportunity assignment to sales operations</li>
+                    <li>Quote creation and negotiation capabilities</li>
+                    <li>Contract generation from opportunity data</li>
+                    <li>Multi-language contract support (5 European languages)</li>
+                    <li>Online signature workflow integration</li>
+                    <li>Opportunity status automation (contracting, closed-won, closed-lost)</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Field Security & Locking</h3>
+                <ul>
+                    <li>Opportunity field locking after closure (except admin and owner)</li>
+                    <li>7-day description edit window for opportunity owners</li>
+                    <li>Complete field locking after 7 days for all users except admins</li>
+                    <li>Opportunity line items locking (no add/edit/delete after closure)</li>
+                    <li>Role-based access control for all objects</li>
+                    <li>Audit trail for all field changes</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Nurse Scheduling & Optimization</h3>
+                <ul>
+                    <li>Automatic project creation from closed-won opportunities</li>
+                    <li>Country-specific access control for nurse teams</li>
+                    <li>Optimized daily visit scheduling</li>
+                    <li>Route optimization for maximum site visits during working hours</li>
+                    <li>Skill and location-based nurse assignment</li>
+                    <li>Real-time schedule updates and notifications</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Notifications & Follow-up</h3>
+                <ul>
+                    <li>High-value deal loss notifications to sales managers</li>
+                    <li>Email notifications with opportunity details (name, amount)</li>
+                    <li>Automatic follow-up task creation (10-day due date)</li>
+                    <li>Task assignment to sales agent's manager</li>
+                    <li>Loss reason tracking and analysis</li>
+                    <li>Manager review workflow for high-value losses</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Multi-Currency & Localization</h3>
+                <ul>
+                    <li>Support for Euro (EUR) and Pound Sterling (GBP)</li>
+                    <li>Dated exchange rates for accurate currency conversion</li>
+                    <li>Multi-language contract generation (5 European languages)</li>
+                    <li>Localized user interface for different countries</li>
+                    <li>Regional compliance with European data protection (GDPR)</li>
+                    <li>Local currency display and reporting</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="scenario-overview">
+            <h2>User Types & Access Matrix</h2>
+            <div class="user-types">
+                <div class="user-card">
+                    <h4>Marketing Team</h4>
+                    <p>Lead generation, qualification, and assignment to country teams. Multi-stage workflow management with activity tracking.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Sales Operations Agents</h4>
+                    <p>Opportunity management, quote creation, contract generation, and client negotiation. High-value deal focus with automated workflows.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Sales Managers</h4>
+                    <p>Team oversight, high-value deal monitoring, loss review for deals over €5M, and follow-up task management.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Nurses</h4>
+                    <p>Project access limited to their country, daily optimized visit schedules, route planning, and site visit management.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Nurse Managers</h4>
+                    <p>Team scheduling oversight, route optimization, performance monitoring, and resource allocation within their country.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Clinical Research Organizations (CROs)</h4>
+                    <p>Client portal access for contract review, electronic signature, and project status tracking in their local language.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="challenge-box">
+            <h4>Key Technical Challenges</h4>
+            <ul>
+                <li><strong>Complex Lead Deduplication:</strong> Unique validation across company, drug, and country combinations</li>
+                <li><strong>Multi-language Contract Generation:</strong> 5 European languages with legal compliance</li>
+                <li><strong>Route Optimization:</strong> Real-time nurse scheduling for maximum efficiency</li>
+                <li><strong>Field Security Management:</strong> Complex locking rules with time-based exceptions</li>
+                <li><strong>Multi-currency Support:</strong> EUR/GBP with dated exchange rates and accurate conversions</li>
+                <li><strong>High-value Deal Automation:</strong> Special workflows for €5M+ opportunities</li>
+                <li><strong>European Compliance:</strong> GDPR and regional data protection requirements</li>
+                <li><strong>Integration Complexity:</strong> Electronic signatures, GIS routing, and multi-system data flow</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Architecture Recommendations</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Phase 1</strong>
+                    <p>Lead management and deduplication with geographic assignment</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 2</strong>
+                    <p>Sales Cloud implementation with quote and contract automation</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 3</strong>
+                    <p>Community Cloud for nurse portal and project management</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 4</strong>
+                    <p>Route optimization, multi-currency, and advanced security features</p>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-tag">Salesforce Sales Cloud</span>
+                <span class="tech-tag">Salesforce Service Cloud</span>
+                <span class="tech-tag">Salesforce CPQ</span>
+                <span class="tech-tag">Salesforce Community Cloud</span>
+                <span class="tech-tag integration-badge">Electronic Signature</span>
+                <span class="tech-tag">Multi-currency</span>
+                <span class="tech-tag">Route Optimization</span>
+                <span class="tech-tag healthcare-badge">Healthcare</span>
+                <span class="tech-tag">GDPR Compliance</span>
+                <span class="tech-tag">Multi-language</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            This scenario represents a sophisticated clinical trial company requiring complex 
+            lead management, multi-language contract automation, optimized nurse scheduling, 
+            and strict field security controls. The solution must handle European regulatory 
+            compliance, multi-currency operations, and provide seamless integration between 
+            sales operations and field service delivery while maintaining data security and 
+            operational efficiency across five countries.
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            
+            requirementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

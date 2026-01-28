@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packt Innovative Retailers - Salesforce Technical Architect Scenario</title>
+    <style>
+        :root {
+            --primary-color: #059669;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --text-color: #333;
+            --bg-color: #f0fdf4;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --retail-color: #8b5cf6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .scenario-overview {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-overview h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: #ecfdf5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #d1fae5;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #a7f3d0;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .org-structure {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .structure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .department-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .department-card h4 {
+            margin: 0 0 1rem 0;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .hierarchy-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .hierarchy-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .hierarchy-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card h3::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .system-architecture {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-card {
+            background: #fffbeb;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .system-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #92400e;
+        }
+
+        .highlight-box {
+            background: #dbeafe;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0369a1;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .user-card {
+            background: #ecfdf5;
+            border: 1px solid #bfgfd7;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .user-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #065f46;
+        }
+
+        .challenge-box {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .challenge-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #b91c1c;
+        }
+
+        .integration-badge {
+            background: var(--warning-color);
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .security-badge {
+            background: var(--retail-color);
+            color: white;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #ecfdf5;
+            border-radius: 8px;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Packt Innovative Retailers (PIR)</h1>
+        <p>Salesforce Certified Technical Architect - Sample Review Board Scenario</p>
+    </header>
+
+    <div class="container">
+        <div class="scenario-overview">
+            <h2>Project Overview</h2>
+            <p><strong>Packt Innovative Retailers (PIR)</strong> is a global digital retailer selling computers, accessories, and services through multiple channels to both B2B and B2C customers. They operate in 100 countries across AMER, EMEA, and APAC regions with a complex organizational structure requiring sophisticated access control and customer self-service capabilities.</p>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>Business Scope</h3>
+                    <ul>
+                        <li>Global digital retailer with B2B and B2C channels</li>
+                        <li>Operations in 100 countries across 3 regions (AMER, EMEA, APAC)</li>
+                        <li>20,000 employees in sales department</li>
+                        <li>1,000 employees in service department</li>
+                        <li>5,000 channel representatives</li>
+                        <li>20,000 partners with 10 users each on average</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Current Challenges</h3>
+                    <ul>
+                        <li>Security breaches - users accessing unauthorized records</li>
+                        <li>Complex organizational hierarchy with multiple access levels</li>
+                        <li>Need for customer self-service portal</li>
+                        <li>Multi-region authentication requirements</li>
+                        <li>500K B2B customers with up to 10 contacts each</li>
+                        <li>1M individual B2C customers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">100</div>
+                    <div>Countries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">20K</div>
+                    <div>Sales Employees</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1K</div>
+                    <div>Service Employees</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">20K</div>
+                    <div>Partners</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="org-structure">
+            <h2>Organizational Structure</h2>
+            <div class="structure-grid">
+                <div class="department-card">
+                    <h4>Sales Department (20,000 employees)</h4>
+                    <ul class="hierarchy-list">
+                        <li>Global EVP of Sales</li>
+                        <li>3 Regional SVPs (AMER, EMEA, APAC)</li>
+                        <li>100 Country VPs</li>
+                        <li>~1,000 State/District Directors</li>
+                        <li>Sales Representatives</li>
+                        <li>5,000 Channel Representatives</li>
+                    </ul>
+                </div>
+                
+                <div class="department-card">
+                    <h4>Service Department (1,000 employees)</h4>
+                    <ul class="hierarchy-list">
+                        <li>Global EVP of Service</li>
+                        <li>2 Product Line SVPs (Hardware, Software)</li>
+                        <li>~50 Specialist Teams (30 specialists each)</li>
+                        <li>500 Call Center Agents</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-architecture">
+            <h2>System Architecture</h2>
+            <div class="architecture-grid">
+                <div class="system-card">
+                    <h4>Sales Cloud Objects</h4>
+                    <ul>
+                        <li>Account, Contact, Opportunity</li>
+                        <li>Opportunity Line Item, Product</li>
+                        <li>Service Contract, Asset</li>
+                        <li>Entitlement Management</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Service Cloud Objects</h4>
+                    <ul>
+                        <li>Case Management with Type/Subtype</li>
+                        <li>Customer Service Console</li>
+                        <li>Knowledge Base</li>
+                        <li>Omni-Channel Routing</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Authentication Systems</h4>
+                    <ul>
+                        <li>APAC Active Directory</li>
+                        <li>LDAP Provider (Other Regions)</li>
+                        <li>Facebook OAuth (B2C)</li>
+                        <li>Corporate ID + Email (B2B)</li>
+                        <li>Mobile 2FA Application</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>Sales Access Control</h3>
+                <ul>
+                    <li>Users can only access accounts owned by them or subordinates</li>
+                    <li>Direct sales reports roll up entire sales org to global EVP</li>
+                    <li>Channel sales reports roll up to global EVP of sales</li>
+                    <li>Channel reps report directly to global sales EVP</li>
+                    <li>Channel reps own direct relationship with partners</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Service Access Control</h3>
+                <ul>
+                    <li>Service reports roll up by product line to EVP of service</li>
+                    <li>Call center agents can create cases on behalf of customers</li>
+                    <li>Cases organized by type (product line) and subtype (category)</li>
+                    <li>Only assigned specialist team and hierarchy can view cases</li>
+                    <li>Case assignment based on type and subtype</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Customer Self-Service</h3>
+                <ul>
+                    <li>500K B2B customers with up to 10 contacts each</li>
+                    <li>1M individual B2C customers</li>
+                    <li>B2C: Facebook authentication or self-registration</li>
+                    <li>B2B: Corporate ID and email during registration</li>
+                    <li>B2B: Second-factor authentication required</li>
+                    <li>Customers only access cases related to their accounts</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Partner Access</h3>
+                <ul>
+                    <li>20K partners with average 10 users each</li>
+                    <li>Onboarded by channel representatives</li>
+                    <li>Access to designated customer accounts only</li>
+                    <li>View and collaborate on sales/service opportunities</li>
+                    <li>Cannot access customer cases</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Authentication & Security</h3>
+                <ul>
+                    <li>Unified login mechanism across all regions</li>
+                    <li>Mobile application for second-factor authentication</li>
+                    <li>Automatic user creation when employees join</li>
+                    <li>Immediate user deactivation when employees leave</li>
+                    <li>APAC Active Directory integration</li>
+                    <li>LDAP integration for other regions</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Call Center Modernization</h3>
+                <ul>
+                    <li>Modern technology for customer lookup by caller number</li>
+                    <li>Scalable and easy-to-maintain solution</li>
+                    <li>Integration with existing call center infrastructure</li>
+                    <li>Real-time customer account identification</li>
+                    <li>Enhanced customer service experience</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="challenge-box">
+            <h4>Key Technical Challenges</h4>
+            <ul>
+                <li><strong>Complex Hierarchy Management:</strong> Multi-level organizational structure with 20,000 sales employees across 100 countries</li>
+                <li><strong>Granular Access Control:</strong> Different access levels for sales vs service departments with specialized case handling</li>
+                <li><strong>Multi-Region Authentication:</strong> Integration with different directory services (APAC AD, LDAP for other regions)</li>
+                <li><strong>Customer Scale:</strong> 1.5M+ total customers with different authentication requirements (B2B vs B2C)</li>
+                <li><strong>Partner Management:</strong> 200K+ partner users with selective access to customer accounts and opportunities</li>
+                <li><strong>Security Breach Prevention:</strong> Implementing robust sharing models to prevent unauthorized access</li>
+                <li><strong>Call Center Integration:</strong> Modernizing call center with caller ID lookup without replacing existing infrastructure</li>
+                <li><strong>Real-time User Management:</strong> Automated user provisioning and deactivation across multiple authentication systems</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Architecture Recommendations</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Phase 1</strong>
+                    <p>Access control and security model implementation</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 2</strong>
+                    <p>Customer self-service portal and authentication</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 3</strong>
+                    <p>Partner community and access management</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 4</strong>
+                    <p>Call center modernization and integration</p>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-tag">Salesforce Sales Cloud</span>
+                <span class="tech-tag">Salesforce Service Cloud</span>
+                <span class="tech-tag">Community Cloud</span>
+                <span class="tech-tag">Identity Management</span>
+                <span class="tech-tag integration-badge">SSO Integration</span>
+                <span class="tech-tag">Sharing Models</span>
+                <span class="tech-tag">Omni-Channel</span>
+                <span class="tech-tag security-badge">Security Architecture</span>
+                <span class="tech-tag">Authentication</span>
+                <span class="tech-tag">User Management</span>
+            </div>
+        </div>
+
+        <div class="scenario-overview">
+            <h2>User Access Matrix</h2>
+            <div class="user-types">
+                <div class="user-card">
+                    <h4>Sales Representatives</h4>
+                    <p>Access to accounts owned by them or their subordinates. Report to state directors. Handle direct customer relationships.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Channel Representatives</h4>
+                    <p>Direct access to partners and partner-related accounts. Report to global sales EVP. Manage partner relationships.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Service Specialists</h4>
+                    <p>Access to cases based on assigned product line and subtype. Work in teams of 30 specialists per product category.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Call Center Agents</h4>
+                    <p>Access to all customer records, service agreements, and cases across all product lines. Create cases on behalf of customers.</p>
+                </div>
+                <div class="user-card">
+                    <h4>B2B Customers</h4>
+                    <p>Access to cases related to their accounts. Corporate authentication required with second-factor authentication.</p>
+                </div>
+                <div class="user-card">
+                    <h4>B2C Customers</h4>
+                    <p>Self-registration or Facebook authentication. Access to personal account cases only.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Partners</h4>
+                    <p>Access to designated customer accounts and opportunities only. Cannot access customer cases. Onboarded by channel reps.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Critical Success Factors</h4>
+            <ul>
+                <li><strong>Security Model:</strong> Implement robust sharing rules and hierarchy-based access control</li>
+                <li><strong>Authentication Strategy:</strong> Unified login with multi-region directory integration</li>
+                <li><strong>Scalability:</strong> Architecture that supports 1.5M+ customers and 200K+ partner users</li>
+                <li><strong>User Experience:</strong> Seamless customer self-service with appropriate authentication flows</li>
+                <li><strong>Integration:</strong> Modern call center solution that integrates with existing infrastructure</li>
+                <li><strong>Compliance:</strong> Proper data access controls and audit trails for regulatory requirements</li>
+            </ul>
+        </div>
+
+        <div class="footer-note">
+            This scenario represents a complex global retail organization requiring sophisticated access control, 
+            multi-region authentication, customer self-service, and partner management. The solution must 
+            balance security with usability, support massive scale, and integrate seamlessly with existing 
+            infrastructure while modernizing key customer service capabilities.
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            
+            requirementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

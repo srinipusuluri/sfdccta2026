@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packt Lightning Utilities - Salesforce Technical Architect Scenario</title>
+    <style>
+        :root {
+            --primary-color: #0ea5e9;
+            --secondary-color: #0284c7;
+            --accent-color: #f59e0b;
+            --text-color: #333;
+            --bg-color: #f0f9ff;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --energy-color: #eab308;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .scenario-overview {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-overview h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: #e0f2fe;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #dbeafe;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #bfdbfe;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .process-flow {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f0f9ff;
+            border-radius: 12px;
+            border-left: 4px solid var(--success-color);
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            width: 2px;
+            height: 20px;
+            background-color: #ddd;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            background: var(--success-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .step-content h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        .step-content p {
+            margin: 0 0 1rem 0;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card h3::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .system-architecture {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-card {
+            background: #fffbeb;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .system-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #92400e;
+        }
+
+        .highlight-box {
+            background: #e0f2fe;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0369a1;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .user-card {
+            background: #ecfdf5;
+            border: 1px solid #bfgfd7;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .user-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #065f46;
+        }
+
+        .challenge-box {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .challenge-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #b91c1c;
+        }
+
+        .integration-badge {
+            background: var(--warning-color);
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .smart-meter-badge {
+            background: var(--energy-color);
+            color: #1f2937;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f0f9ff;
+            border-radius: 8px;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-number {
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Packt Lightning Utilities (PLU)</h1>
+        <p>Salesforce Certified Technical Architect - Sample Review Board Scenario</p>
+    </header>
+
+    <div class="container">
+        <div class="scenario-overview">
+            <h2>Project Overview</h2>
+            <p><strong>Packt Lightning Utilities (PLU)</strong> is a European electric utility company serving 40 cities across Germany, Italy, France, Portugal, Belgium, and the UK. With over 6 million households and 700K business accounts, PLU is undergoing a digital transformation to become a more customer-centric organization through a unified Salesforce implementation.</p>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>Business Scope</h3>
+                    <ul>
+                        <li>40 cities across 6 European countries</li>
+                        <li>6M+ households and 700K+ business accounts</li>
+                        <li>Electricity and natural gas distribution services</li>
+                        <li>Multiple service channels: residential and B2B</li>
+                        <li>Centralized multilingual support center</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Current Challenges</h3>
+                    <ul>
+                        <li>Multiple legacy CRM systems across countries</li>
+                        <li>High cost-to-serve in customer support</li>
+                        <li>Disconnected systems with poor data quality</li>
+                        <li>Manual processes for meter reading and service</li>
+                        <li>Need for modern customer experience channels</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">6M+</div>
+                    <div>Household Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">700K+</div>
+                    <div>Business Accounts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">40</div>
+                    <div>Cities Served</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div>European Countries</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="process-flow">
+            <h2>Utility Service Lifecycle</h2>
+            
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Key Customer Management</h3>
+                    <p>Automatic key customer identification → Enrollment team notification → Key customer manager assignment → Tailored tariff offers via Power Sales → Digital signature workflow → Contract switching process → ERP integration for tariff transition</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Automatic identification of customers consuming >50,000 kWh annually</li>
+                            <li>Multi-site customer management (5-15 sites per key customer)</li>
+                            <li>Integration with Power Sales for tariff calculations</li>
+                            <li>Digital signature workflow for contract management</li>
+                            <li>48-hour tariff switching process with notifications</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Customer Service & Support</h3>
+                    <p>Multi-channel inquiry/complaint creation → Intelligent case routing → SLA monitoring → Maintenance partner assignment → Customer notifications → Resolution tracking</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Self-serve portal and call center support</li>
+                            <li>Language, incident type, and customer type-based routing</li>
+                            <li>7-day SLA monitoring with SVP notifications</li>
+                            <li>Automatic meter reading forecasting</li>
+                            <li>24-month consumption history in customer portal</li>
+                            <li>SMS/email notifications for energy failures</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Meter Reading Management</h3>
+                    <p>Manual meter reading via radar devices → Bluetooth pairing with mobile → Data transmission to Salesforce → Automatic reading scheduling → Smart meter integration → Vendor platform unification</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Quarterly/monthly manual meter reading (country-dependent)</li>
+                            <li>Radar reader device integration with mobile apps</li>
+                            <li>Field service agent location tracking</li>
+                            <li>Smart meter data from 4 different vendor platforms</li>
+                            <li>Unified API approach for all smart meter vendors</li>
+                            <li>Optimization of field service travel routes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Customer Registration & Onboarding</h3>
+                    <p>Public website product browsing → Online service signup → Power Sales integration for tariff calculation → Contract creation → Portal access generation → Password setup workflow → Mobile app integration</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Public website with responsive design</li>
+                            <li>Integration with Power Sales for real-time tariffs</li>
+                            <li>Invitation-only customer portal access</li>
+                            <li>Strict password complexity requirements</li>
+                            <li>Multi-contact portal access per property</li>
+                            <li>PLU-branded mobile application integration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Field Sales & Marketing</h3>
+                    <p>Field sales visits with tablet presentations → Activity tracking → Automated survey emails → Performance scoring → Manager escalation for low scores → Marketing campaign execution</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Tablet-based product presentations for B2B leads</li>
+                            <li>Complete activity tracking even for lost deals</li>
+                            <li>Automated survey emails with different templates</li>
+                            <li>Performance scoring with manager escalation</li>
+                            <li>Customer segmentation for marketing campaigns</li>
+                            <li>Mass email marketing capabilities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-architecture">
+            <h2>System Integration Architecture</h2>
+            <div class="architecture-grid">
+                <div class="system-card">
+                    <h4>Legacy Systems</h4>
+                    <ul>
+                        <li><strong>Country ERPs:</strong> 6 different systems (5 SOAP APIs, 1 flat-file)</li>
+                        <li><strong>Power Sales:</strong> Third-party tariff calculation system</li>
+                        <li><strong>Radar Reader:</strong> Bluetooth-enabled meter reading devices</li>
+                        <li><strong>Smart Meters:</strong> 4 different vendor platforms with REST APIs</li>
+                        <li><strong>Legacy CRMs:</strong> Country-specific systems with poor data quality</li>
+                        <li><strong>PDF Generator:</strong> Third-party invoice PDF generation</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Integration Requirements</h4>
+                    <ul>
+                        <li>Multi-protocol ERP integration (SOAP, SMTP, file-based)</li>
+                        <li>Power Sales API integration for real-time tariffs</li>
+                        <li>Bluetooth device integration for field operations</li>
+                        <li>Smart meter platform unification across 4 vendors</li>
+                        <li>SFTP integration for temporary PDF storage</li>
+                        <li>Customer portal with invitation-based access</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>Business Process Requirements</h3>
+                <ul>
+                    <li>Automatic key customer identification and nurturing</li>
+                    <li>Multi-channel customer service with intelligent routing</li>
+                    <li>Manual and automatic meter reading management</li>
+                    <li>Customer registration with Power Sales integration</li>
+                    <li>Field sales process with activity tracking and surveys</li>
+                    <li>Marketing campaign management and segmentation</li>
+                    <li>Digital signature workflow for contract management</li>
+                    <li>Real-time tariff calculation and display</li>
+                    <li>Customer portal with 24-month consumption history</li>
+                    <li>Mobile application integration for customer access</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>System Integration Requirements</h3>
+                <ul>
+                    <li>Multi-protocol ERP integration (SOAP, SMTP, file-based)</li>
+                    <li>Power Sales API integration for tariff calculations</li>
+                    <li>Bluetooth device integration for radar readers</li>
+                    <li>Smart meter platform unification across 4 vendors</li>
+                    <li>SFTP integration for PDF storage and retrieval</li>
+                    <li>Customer portal with responsive web design</li>
+                    <li>Mobile application backend integration</li>
+                    <li>Survey system integration with email automation</li>
+                    <li>Location tracking for field service optimization</li>
+                    <li>Real-time notifications via SMS and email</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Security & Access Requirements</h3>
+                <ul>
+                    <li>Key customer visibility limited to assigned managers</li>
+                    <li>Time-based delegation of customer account access</li>
+                    <li>Case visibility limited to assigned agents and managers</li>
+                    <li>Super user access for designated support personnel</li>
+                    <li>Maintenance partner visibility limited to support agents</li>
+                    <li>B2B customer access to all related properties and meters</li>
+                    <li>B2C customer access to multiple properties</li>
+                    <li>Multi-language support for all user interfaces</li>
+                    <li>Invitation-based customer portal access</li>
+                    <li>Password complexity requirements for customer accounts</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Reporting & Analytics Requirements</h3>
+                <ul>
+                    <li>Service request analysis by maintenance partners over 5 years</li>
+                    <li>Customer service dashboard by country and region</li>
+                    <li>SLA compliance tracking and deadline monitoring</li>
+                    <li>Business intelligence for key customer tariff switching</li>
+                    <li>Customer consumption trends over 2 years</li>
+                    <li>Field sales performance and survey scoring</li>
+                    <li>Marketing campaign effectiveness analysis</li>
+                    <li>Integration reliability and performance monitoring</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="scenario-overview">
+            <h2>User Types & Access Matrix</h2>
+            <div class="user-types">
+                <div class="user-card">
+                    <h4>Key Customer Managers</h4>
+                    <p>Manage key B2B customers with >50,000 kWh consumption. Regional organization with country VP reporting structure.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Support Agents</h4>
+                    <p>Multilingual support from central call center. Team-based organization by language capabilities.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Field Sales</h4>
+                    <p>Regional B2B business development. Tablet-based presentations and activity tracking.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Field Service</h4>
+                    <p>Meter reading and minor issue resolution. Location tracking and route optimization required.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Marketing Teams</h4>
+                    <p>Country-based marketing campaigns and customer segmentation. Lead generation and retention.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Maintenance Partners (500+)</h4>
+                    <p>External partners for energy supply incident handling. Region-specific assignments.</p>
+                </div>
+                <div class="user-card">
+                    <h4>B2C Customers</h4>
+                    <p>Residential customers with portal access. Up to 2 contacts per property, 1.5 services average.</p>
+                </div>
+                <div class="user-card">
+                    <h4>B2B Customers</h4>
+                    <p>Business customers with multiple properties. Up to 5 contacts per account, typically both electricity and gas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="challenge-box">
+            <h4>Key Technical Challenges</h4>
+            <ul>
+                <li><strong>Data Migration:</strong> 80M+ customer records with significant duplication across legacy CRMs</li>
+                <li><strong>Multi-Protocol Integration:</strong> 6 ERPs with different APIs (SOAP, SMTP, flat-file)</li>
+                <li><strong>Smart Meter Unification:</strong> 4 different vendor platforms requiring unified API approach</li>
+                <li><strong>Bluetooth Device Integration:</strong> Field service radar readers with mobile app connectivity</li>
+                <li><strong>Real-time Tariff Integration:</strong> Power Sales system with poor API for critical business processes</li>
+                <li><strong>Multi-language Support:</strong> 6 European countries with localized content and workflows</li>
+                <li><strong>High-volume Data:</strong> 200M+ meter records with significant redundancy to clean up</li>
+                <li><strong>Regulatory Compliance:</strong> 2-year data retention requirements and country-specific regulations</li>
+                <li><strong>Performance Requirements:</strong> 10-minute call handling SLA for support center</li>
+                <li><strong>Renewable Energy Integration:</strong> Potential Salesforce instance merger for acquired company</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Project Timeline & Phases</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Phase 1</strong>
+                    <p>Replace legacy CRMs and integrate core systems</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 2</strong>
+                    <p>Customer portal and mobile application development</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 3</strong>
+                    <p>Field operations and smart meter integration</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 4</strong>
+                    <p>Advanced analytics and renewable energy integration</p>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-tag">Salesforce Sales Cloud</span>
+                <span class="tech-tag">Service Cloud</span>
+                <span class="tech-tag">Community Cloud</span>
+                <span class="tech-tag">Mobile SDK</span>
+                <span class="tech-tag integration-badge">MuleSoft</span>
+                <span class="tech-tag">Heroku</span>
+                <span class="tech-tag">Lightning Web Components</span>
+                <span class="tech-tag">IoT Integration</span>
+                <span class="tech-tag smart-meter-badge">Smart Meter APIs</span>
+                <span class="tech-tag">Bluetooth Integration</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            This scenario represents a complex multinational utility company Salesforce implementation requiring 
+            sophisticated integration with legacy systems, multi-country compliance, real-time data processing, 
+            and a diverse user base. The solution must balance regulatory requirements with customer experience, 
+            legacy system constraints with modern functionality, and operational efficiency with service quality.
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            
+            requirementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salesforce CTA Preparation Syllabus</title>
+    <style>
+        :root {
+            --primary: #00a1e0;
+            --secondary: #1589ee;
+            --accent: #ff6b35;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            animation: pulse 2s infinite;
+        }
+
+        .logo svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--primary);
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+        }
+
+        .syllabus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .topic-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--primary);
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .topic-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,161,224,0.4);
+        }
+
+        .topic-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-left: 15px;
+        }
+
+        .goal-badge {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .subtopics {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .subtopics li {
+            padding: 12px 16px;
+            background: #f8f9fa;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .subtopics li:hover {
+            background: #e9eef7;
+            transform: translateX(5px);
+        }
+
+        .subtopics li::before {
+            content: "▶";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .links-section {
+            background: #f0f4f8;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .links-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .links-title::before {
+            content: "🔗";
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e6ed;
+            transition: all 0.2s ease;
+        }
+
+        .link-item:last-child {
+            border-bottom: none;
+        }
+
+        .link-item:hover {
+            background: white;
+            padding-left: 10px;
+        }
+
+        .link-text {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .link-text:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .link-icon {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #e3f2fd;
+            color: #1976d2;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0,161,224,0.4);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0,161,224,0.6);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .topic-card {
+                padding: 20px;
+            }
+            .syllabus-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .salesforce-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Salesforce CTA Preparation</h1>
+                    <p class="subtitle">Certified Technical Architect - Complete Syllabus</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="syllabus-grid">
+            <!-- Topic 1 -->
+            <div class="topic-card" data-topic="1">
+                <div class="topic-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="topic-number">1</div>
+                        <h2 class="topic-title">System Architecture</h2>
+                    </div>
+                    <span class="badge">Core</span>
+                </div>
+                <span class="goal-badge">Goal: Choose the right mix of Salesforce + off-platform systems and justify tradeoffs.</span>
+                
+                <ul class="subtopics">
+                    <li>Single Org vs Multi-Org Strategy - Choose org strategy based on data isolation, compliance, and complexity needs.</li>
+                    <li>System Landscape Diagrams - Map all systems, data flows, and integration points for clear architecture visualization.</li>
+                    <li>Salesforce Limits & Constraints - Understand governor limits, API call limits, and storage constraints for design decisions.</li>
+                    <li>License Types & Cost Tradeoffs - Balance functionality needs with licensing costs across different Salesforce editions.</li>
+                    <li>Mobile Architecture (Native vs Hybrid) - Decide between Salesforce Mobile, custom native apps, or hybrid solutions.</li>
+                    <li>Reporting & Analytics Architecture - Design reporting strategy using Reports, Dashboards, Einstein Analytics, or external BI tools.</li>
+                </ul>
+
+                <div class="links-section">
+                    <div class="links-title">Must-read Links</div>
+                    <div class="link-item">
+                        <span class="link-icon">📄</span>
+                        <a href="https://architect.salesforce.com/decision-guides/data-360-provisioning" class="link-text" target="_blank" rel="noopener noreferrer">Single vs Multi Org Strategy</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">📊</span>
+                        <a href="https://developer.salesforce.com/docs/atlas.en-us.salesforce_limits_cheatsheet.meta/salesforce_limits_cheatsheet" class="link-text" target="_blank" rel="noopener noreferrer">Salesforce Limits</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">🎫</span>
+                        <a href="https://help.salesforce.com/s/articleView?id=sf.licenses_overview.htm&type=5" class="link-text" target="_blank" rel="noopener noreferrer">License Types</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">📱</span>
+                        <a href="https://architect.salesforce.com/decision-guides/build-forms" class="link-text" target="_blank" rel="noopener noreferrer">Mobile Architecture</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">📈</span>
+                        <a href="https://architect.salesforce.com/decision-guides/data-360-interoperability" class="link-text" target="_blank" rel="noopener noreferrer">Analytics Architecture</a>
+                    </div>
+                </div>
+
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="stats">
+                    <span>6 Subtopics</span>
+                    <span>5 Links</span>
+                </div>
+            </div>
+
+            <!-- Topic 2 -->
+            <div class="topic-card" data-topic="2">
+                <div class="topic-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="topic-number">2</div>
+                        <h2 class="topic-title">Data Architecture</h2>
+                    </div>
+                    <span class="badge">Advanced</span>
+                </div>
+                <span class="goal-badge">Goal: Handle LDV, migrations, integrity, and performance at scale.</span>
+                
+                <ul class="subtopics">
+                    <li>Data Modeling (Lookup vs Master-Detail) - Choose relationship types based on data integrity, sharing, and reporting requirements.</li>
+                    <li>Large Data Volumes (LDV) - Implement strategies for records over 10M with optimized queries, batch processing, and archiving.</li>
+                    <li>Data Skew (Ownership, Lookup, Account) - Address performance issues from uneven data distribution across users or records.</li>
+                    <li>Indexing & Selectivity - Create custom indexes and optimize SOQL queries for better performance on large datasets.</li>
+                    <li>Data Archival Strategies - Design retention policies and archiving solutions to manage storage and performance.</li>
+                    <li>Big Objects & Async SOQL - Use Big Objects for high-volume data and Async SOQL for complex analytics queries.</li>
+                    <li>Data Migration Patterns (Big-Bang, Phased, Parallel) - Choose migration approach based on data volume, downtime tolerance, and validation needs.</li>
+                </ul>
+
+                <div class="links-section">
+                    <div class="links-title">Must-read Links</div>
+                    <div class="link-item">
+                        <span class="link-icon">🏗️</span>
+                        <a href="https://architect.salesforce.com/decision-guides/data-integration" class="link-text" target="_blank">Data Modeling Best Practices</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">📦</span>
+                        <a href="https://architect.salesforce.com/decision-guides/async-processing" class="link-text" target="_blank">LDV Strategies</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">⚖️</span>
+                        <a href="https://help.salesforce.com/s/articleView?id=sf.skew_considerations.htm&type=5" class="link-text" target="_blank">Data Skew</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">⚡</span>
+                        <a href="https://help.salesforce.com/s/articleView?id=sf.search_indexing_best_practices.htm&type=5" class="link-text" target="_blank">Indexing & Performance</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">💾</span>
+                        <a href="https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_bigobject.htm" class="link-text" target="_blank">Big Objects</a>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="stats">
+                    <span>7 Subtopics</span>
+                    <span>5 Links</span>
+                </div>
+            </div>
+
+            <!-- Topic 3 -->
+            <div class="topic-card" data-topic="3">
+                <div class="topic-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="topic-number">3</div>
+                        <h2 class="topic-title">Security Architecture</h2>
+                    </div>
+                    <span class="badge">Critical</span>
+                </div>
+                <span class="goal-badge">Goal: Design secure internal + external access models.</span>
+                
+                <ul class="subtopics">
+                    <li>OWD, Roles, Territories - Design sharing model hierarchy for data access control across internal and external users.</li>
+                    <li>Profiles vs Permission Sets - Choose appropriate permission model for role-based vs user-specific access requirements.</li>
+                    <li>Record-Level Security - Implement sharing rules, criteria-based sharing, and manual sharing for granular access.</li>
+                    <li>Field-Level Security - Control field visibility and editability through field-level security settings.</li>
+                    <li>External Sharing (Experience Cloud) - Design secure external user access with proper sharing sets and guest user permissions.</li>
+                    <li>Encryption (Shield, Platform Encryption) - Implement data encryption for sensitive information at rest and in transit.</li>
+                    <li>MFA, Session Security - Configure multi-factor authentication and session settings for enhanced security.</li>
+                    <li>Compliance (GDPR, SOX, PCI) - Ensure architecture meets regulatory requirements for data protection and audit trails.</li>
+                </ul>
+
+                <div class="links-section">
+                    <div class="links-title">Must-read Links</div>
+                    <div class="link-item">
+                        <span class="link-icon">🔒</span>
+                        <a href="https://architect.salesforce.com/decision-guides/event-driven" class="link-text" target="_blank">Security Architecture Overview</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">👁️</span>
+                        <a href="https://help.salesforce.com/s/articleView?id=sf.security_data_access_model.htm&type=5" class="link-text" target="_blank">Sharing & Visibility</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">🔐</span>
+                        <a href="https://help.salesforce.com/s/articleView?id=sf.security_pe_overview.htm&type=5" class="link-text" target="_blank">Platform Encryption</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">🌐</span>
+                        <a href="https://architect.salesforce.com/design/decision-guides/experience-cloud" class="link-text" target="_blank">Experience Cloud Security</a>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="stats">
+                    <span>8 Subtopics</span>
+                    <span>4 Links</span>
+                </div>
+            </div>
+
+            <!-- Topic 4 -->
+            <div class="topic-card" data-topic="4">
+                <div class="topic-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="topic-number">4</div>
+                        <h2 class="topic-title">Integration Architecture</h2>
+                    </div>
+                    <span class="badge">Enterprise</span>
+                </div>
+                <span class="goal-badge">Goal: Pick the right pattern, tool, and error strategy.</span>
+                
+                <ul class="subtopics">
+                    <li>Integration Patterns (RPI, Fire & Forget, Batch Sync) - Choose integration approach based on data volume, latency, and reliability requirements.</li>
+                    <li>REST vs SOAP vs Bulk APIs - Select appropriate API type based on performance, complexity, and data transfer needs.</li>
+                    <li>Platform Events & CDC - Use event-driven architecture for real-time data synchronization and decoupled systems.</li>
+                    <li>Point-to-Point vs ESB (MuleSoft) - Decide between direct integrations or centralized integration platform for scalability.</li>
+                    <li>Sync vs Async Integrations - Balance real-time needs with system performance and user experience requirements.</li>
+                    <li>Error Handling & Retry Strategy - Design robust error handling with appropriate retry mechanisms and fallback options.</li>
+                    <li>Transaction Limits & Timeouts - Account for Salesforce governor limits and implement timeout handling for long-running processes.</li>
+                </ul>
+
+                <div class="links-section">
+                    <div class="links-title">Must-read Links</div>
+                    <div class="link-item">
+                        <span class="link-icon">🔄</span>
+                        <a href="https://architect.salesforce.com/decision-guides/data-integration" class="link-text" target="_blank">Integration Patterns</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">🔌</span>
+                        <a href="https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/api_intro_what_is_api.htm" class="link-text" target="_blank">API Comparison</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">⚡</span>
+                        <a href="https://developer.salesforce.com/docs/atlas.en-us.platform_events.meta/platform_events/" class="link-text" target="_blank">Platform Events</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">🌉</span>
+                        <a href="https://architect.salesforce.com/decision-guides/data-integration" class="link-text" target="_blank">MuleSoft with Salesforce</a>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="stats">
+                    <span>7 Subtopics</span>
+                    <span>4 Links</span>
+                </div>
+            </div>
+
+            <!-- Topic 5 -->
+            <div class="topic-card" data-topic="5">
+                <div class="topic-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="topic-number">5</div>
+                        <h2 class="topic-title">Development Lifecycle & Deployment</h2>
+                    </div>
+                    <span class="badge">Process</span>
+                </div>
+                <span class="goal-badge">Goal: Show governance, risk mitigation, and release maturity.</span>
+                
+                <ul class="subtopics">
+                    <li>DevOps Strategy (SFDX) - Implement Salesforce DX for modern development practices with scratch orgs and source-driven development.</li>
+                    <li>Sandbox Strategy - Design appropriate sandbox types (Dev, QA, UAT, Partial, Full) based on development and testing needs.</li>
+                    <li>CI/CD Pipelines - Create automated build, test, and deployment pipelines for consistent and reliable releases.</li>
+                    <li>Source Control (Git) - Establish Git workflow with branching strategy, pull requests, and code review processes.</li>
+                    <li>Regression Testing - Implement comprehensive testing strategy including unit tests, integration tests, and user acceptance testing.</li>
+                    <li>Release Governance - Define approval processes, change management, and rollback procedures for production deployments.</li>
+                    <li>Environment Management - Manage org lifecycle, data management, and configuration across different environments.</li>
+                </ul>
+
+                <div class="links-section">
+                    <div class="links-title">Must-read Links</div>
+                    <div class="link-item">
+                        <span class="link-icon">⚙️</span>
+                        <a href="https://architect.salesforce.com/decision-guides/step_based_asyc_framework" class="link-text" target="_blank">DevOps & CI/CD</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">🛠️</span>
+                        <a href="https://developer.salesforce.com/tools/sfdxcli" class="link-text" target="_blank">Salesforce DX</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">🧪</span>
+                        <a href="https://help.salesforce.com/s/articleView?id=sf.deploy_sandbox_overview.htm&type=5" class="link-text" target="_blank">Sandbox Strategy</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">🧪</span>
+                        <a href="https://architect.salesforce.com/decision-guides/async-processing" class="link-text" target="_blank">Testing Strategy</a>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="stats">
+                    <span>7 Subtopics</span>
+                    <span>4 Links</span>
+                </div>
+            </div>
+
+            <!-- Topic 6 -->
+            <div class="topic-card" data-topic="6">
+                <div class="topic-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="topic-number">6</div>
+                        <h2 class="topic-title">Solution Architecture</h2>
+                    </div>
+                    <span class="badge">Design</span>
+                </div>
+                <span class="goal-badge">Goal: Balance declarative vs programmatic design.</span>
+                
+                <ul class="subtopics">
+                    <li>Declarative vs Apex - Choose between point-and-click configuration and custom code based on complexity and maintenance needs.</li>
+                    <li>Flow vs Trigger - Select between Flow Builder for business logic and Apex triggers for complex data operations.</li>
+                    <li>LWC vs Aura - Decide between Lightning Web Components for modern development or Aura components for legacy compatibility.</li>
+                    <li>Reusability & Extensibility - Design components and logic for reuse across multiple use cases and future enhancements.</li>
+                    <li>External App Integrations - Plan for external system integrations using Canvas, Lightning Out, or custom APIs.</li>
+                    <li>Performance Considerations - Optimize component loading, data fetching, and rendering for optimal user experience.</li>
+                </ul>
+
+                <div class="links-section">
+                    <div class="links-title">Must-read Links</div>
+                    <div class="link-item">
+                        <span class="link-icon">🎨</span>
+                        <a href="https://architect.salesforce.com/decision-guides/build-forms" class="link-text" target="_blank">Declarative First Principle</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">🔄</span>
+                        <a href="https://architect.salesforce.com/decision-guides/build-forms" class="link-text" target="_blank">Flow Best Practices</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">⚡</span>
+                        <a href="https://developer.salesforce.com/docs/component-library/documentation/en/lwc" class="link-text" target="_blank">LWC Performance</a>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="stats">
+                    <span>6 Subtopics</span>
+                    <span>3 Links</span>
+                </div>
+            </div>
+
+            <!-- Topic 7 -->
+            <div class="topic-card" data-topic="7">
+                <div class="topic-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="topic-number">7</div>
+                        <h2 class="topic-title">Identity & Access (SSO / OAuth)</h2>
+                    </div>
+                    <span class="badge">Security</span>
+                </div>
+                <span class="goal-badge">Goal: Design enterprise-grade identity solutions.</span>
+                
+                <ul class="subtopics">
+                    <li>SAML vs OAuth - Choose authentication protocol based on enterprise requirements, security needs, and user experience.</li>
+                    <li>Delegated Authentication - Implement custom authentication flows while leveraging Salesforce's security infrastructure.</li>
+                    <li>Identity Provider vs Service Provider - Design identity architecture for single sign-on and federated authentication scenarios.</li>
+                    <li>OAuth Flows (JWT, Web Server, Device) - Select appropriate OAuth flow based on application type and security requirements.</li>
+                    <li>External Identity (Customers & Partners) - Configure identity solutions for external users with appropriate access controls.</li>
+                </ul>
+
+                <div class="links-section">
+                    <div class="links-title">Must-read Links</div>
+                    <div class="link-item">
+                        <span class="link-icon">🔑</span>
+                        <a href="https://architect.salesforce.com/design/decision-guides/security-and-identity" class="link-text" target="_blank">Identity Architecture</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">🔄</span>
+                        <a href="https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flows.htm&type=5" class="link-text" target="_blank">OAuth Flows</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">🔐</span>
+                        <a href="https://help.salesforce.com/s/articleView?id=sf.sso_about.htm&type=5" class="link-text" target="_blank">SSO Implementation</a>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="stats">
+                    <span>5 Subtopics</span>
+                    <span>3 Links</span>
+                </div>
+            </div>
+
+            <!-- Topic 8 -->
+            <div class="topic-card" data-topic="8">
+                <div class="topic-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="topic-number">8</div>
+                        <h2 class="topic-title">Experience Cloud (Communities)</h2>
+                    </div>
+                    <span class="badge">External</span>
+                </div>
+                <span class="goal-badge">Goal: Secure, scalable external user architecture.</span>
+                
+                <ul class="subtopics">
+                    <li>Sharing Sets & Roles - Configure sharing sets and roles for external users to control data access in Experience Cloud.</li>
+                    <li>Audience Targeting - Design audience segmentation for personalized content delivery and user experiences.</li>
+                    <li>External User Limits - Understand and plan for external user licensing, storage, and performance limitations.</li>
+                    <li>CMS & Knowledge - Integrate Salesforce CMS and Knowledge for content management and self-service support.</li>
+                    <li>Login & Registration Flows - Design secure and user-friendly authentication and registration processes for external users.</li>
+                </ul>
+
+                <div class="links-section">
+                    <div class="links-title">Must-read Links</div>
+                    <div class="link-item">
+                        <span class="link-icon">🌐</span>
+                        <a href="https://architect.salesforce.com/design/decision-guides/experience-cloud" class="link-text" target="_blank">Experience Cloud Architecture</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">👥</span>
+                        <a href="https://help.salesforce.com/s/articleView?id=sf.networks_sharing_overview.htm&type=5" class="link-text" target="_blank">External Sharing Models</a>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="stats">
+                    <span>5 Subtopics</span>
+                    <span>2 Links</span>
+                </div>
+            </div>
+
+            <!-- Topic 9 -->
+            <div class="topic-card" data-topic="9">
+                <div class="topic-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="topic-number">9</div>
+                        <h2 class="topic-title">Governance & CTA Artifacts</h2>
+                    </div>
+                    <span class="badge">Board</span>
+                </div>
+                <span class="goal-badge">Goal: Communicate clearly to the Review Board.</span>
+                
+                <ul class="subtopics">
+                    <li>System Landscape - Create comprehensive diagrams showing all systems, data flows, and integration points for the architecture.</li>
+                    <li>Role Hierarchy - Design organizational role structure for proper data access and security model implementation.</li>
+                    <li>Security Model - Document security architecture including OWD, sharing rules, profiles, and permission sets.</li>
+                    <li>Data Model - Present entity relationship diagrams and data architecture decisions for the solution.</li>
+                    <li>Use Cases - Define detailed user scenarios and business processes the architecture must support.</li>
+                    <li>Integration Diagram - Illustrate how Salesforce integrates with external systems and data exchange patterns.</li>
+                    <li>Governance Model - Establish processes for change management, code review, and ongoing system maintenance.</li>
+                </ul>
+
+                <div class="links-section">
+                    <div class="links-title">Must-read Links</div>
+                    <div class="link-item">
+                        <span class="link-icon">📋</span>
+                        <a href="https://trailhead.salesforce.com/content/learn/modules/architect-review-board" class="link-text" target="_blank">CTA Artifacts Guidance</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">📐</span>
+                        <a href="https://architect.salesforce.com/decision-guides" class="link-text" target="_blank">Diagramming Tools</a>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="stats">
+                    <span>7 Subtopics</span>
+                    <span>2 Links</span>
+                </div>
+            </div>
+
+            <!-- Topic 10 -->
+            <div class="topic-card" data-topic="10">
+                <div class="topic-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="topic-number">10</div>
+                        <h2 class="topic-title">CTA Case Study Practice</h2>
+                    </div>
+                    <span class="badge">Exam</span>
+                </div>
+                <span class="goal-badge">Goal: Apply everything under time pressure.</span>
+                
+                <ul class="subtopics">
+                    <li>Requirement Prioritization - Identify and prioritize business requirements based on impact, complexity, and feasibility.</li>
+                    <li>Tradeoff Justification - Document and justify architectural decisions balancing functionality, performance, and cost.</li>
+                    <li>Time Management (3-hour design) - Practice completing comprehensive architecture designs within the 3-hour exam time limit.</li>
+                    <li>Presentation Structure - Organize design presentation clearly with executive summary, technical details, and recommendations.</li>
+                    <li>Q&A Defense Strategy - Prepare to defend architectural choices and handle challenging questions from the Review Board.</li>
+                </ul>
+
+                <div class="links-section">
+                    <div class="links-title">Must-read Links</div>
+                    <div class="link-item">
+                        <span class="link-icon">📝</span>
+                        <a href="https://trailhead.salesforce.com/credentials/architectreviewboard" class="link-text" target="_blank">CTA Exam Guide</a>
+                    </div>
+                    <div class="link-item">
+                        <span class="link-icon">📚</span>
+                        <a href="https://trailhead.salesforce.com/content/learn/modules/cta-architecture-design" class="link-text" target="_blank">Sample Case Studies</a>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="stats">
+                    <span>5 Subtopics</span>
+                    <span>2 Links</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2 style="color: white; margin-bottom: 20px; font-size: 2rem;">Ready to Conquer the CTA?</h2>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 30px;">
+                This comprehensive syllabus covers all 10 domains you need to master for the Salesforce Certified Technical Architect exam.
+            </p>
+            <a href="#" class="cta-button" onclick="startProgress()">Start Your Journey</a>
+            <div style="margin-top: 20px; color: rgba(255,255,255,0.8);">
+                Total Topics: 10 | Subtopics: 68 | Essential Links: 33
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects and animations
+            const cards = document.querySelectorAll('.topic-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Simulate progress loading
+            setTimeout(() => {
+                const progressBars = document.querySelectorAll('.progress-fill');
+                progressBars.forEach((bar, index) => {
+                    setTimeout(() => {
+                        bar.style.width = (Math.random() * 30 + 10) + '%';
+                    }, index * 200);
+                });
+            }, 1000);
+        });
+
+        function startProgress() {
+            alert('🎯 Great! Start with Topic 1: System Architecture.\n\nRemember: Focus on understanding the "why" behind each decision, not just the "what".\n\nGood luck on your CTA journey!');
+            
+            // Animate all progress bars
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach((bar, index) => {
+                setTimeout(() => {
+                    bar.style.width = '100%';
+                    bar.style.transition = 'width 2s ease-in-out';
+                }, index * 100);
+            });
+        }
+    </script>
+</body>
+</html>

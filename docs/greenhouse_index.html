@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenhouse Recycling Corporation - CTA Solution Design</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --border-radius: 16px;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+            position: relative;
+        }
+
+        .header-actions {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .pdf-link {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pdf-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .pdf-link svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            animation: pulse 2s infinite;
+        }
+
+        .logo svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--primary);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .scenario-overview {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .metric-card {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .solution-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .solution-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .solution-number {
+            background: var(--secondary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .solution-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-left: 15px;
+        }
+
+        .solution-badge {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .architecture-diagram {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 2px dashed #dee2e6;
+        }
+
+        .architecture-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .component-box {
+            background: white;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .integration-line {
+            height: 2px;
+            background: var(--secondary);
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .integration-line::after {
+            content: "→";
+            position: absolute;
+            right: 0;
+            top: -8px;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .recommendations-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .recommendations-list li {
+            padding: 12px 16px;
+            background: #f8f9fa;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .recommendations-list li:hover {
+            background: #e9eef7;
+            transform: translateX(5px);
+        }
+
+        .recommendations-list li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .risk-mitigation {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .risk-title {
+            font-weight: 700;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 30px rgba(44, 62, 80, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(44, 62, 80, 0.6);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #e3f2fd;
+            color: #1976d2;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .solution-card {
+                padding: 20px;
+            }
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-actions">
+                <a href="greenhouse_scenario.pdf" class="pdf-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                    </svg>
+                    View Scenario PDF
+                </a>
+            </div>
+            <div class="logo-container">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Greenhouse Recycling Corporation</h1>
+                    <p class="subtitle">Salesforce Certified Technical Architect - CTA Solution Design</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="scenario-overview">
+            <h2 style="color: white; margin-bottom: 20px; font-size: 1.8rem;">Business Scenario Overview</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 20px;">
+                Greenhouse Recycling Corporation (GRC) is a provider of recycling and waste disposal services to industrial and medical customers 
+                with 150 offices and 300 disposal facilities across the US and Canada. The company serves 200,000 customers and is experiencing 
+                5% annual growth. GRC aims to replace its paper-based, fragmented systems with an integrated Salesforce solution.
+            </p>
+            
+            <div class="overview-grid">
+                <div class="metric-card">
+                    <div class="metric-value">200K</div>
+                    <div class="metric-label">Customers</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">5,750</div>
+                    <div class="metric-label">Users</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">150</div>
+                    <div class="metric-label">Offices</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">4</div>
+                    <div class="metric-label">Legacy Systems</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="solution-grid">
+            <!-- System Architecture -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="solution-number">1</div>
+                        <h2 class="solution-title">System Architecture</h2>
+                    </div>
+                    <span class="badge">Core</span>
+                </div>
+                <span class="solution-badge">Single Org Strategy with Multi-Cloud Integration</span>
+                
+                <div class="architecture-diagram">
+                    <div class="architecture-title">System Landscape</div>
+                    <div class="component-box">Salesforce Org (Primary)</div>
+                    <div class="integration-line"></div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="component-box">US ERP System</div>
+                        <div class="component-box">Canada ERP System</div>
+                    </div>
+                    <div class="integration-line"></div>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                        <div class="component-box">US Industrial Logistics</div>
+                        <div class="component-box">US Medical Logistics</div>
+                        <div class="component-box">CA Industrial Logistics</div>
+                        <div class="component-box">CA Medical Logistics</div>
+                    </div>
+                </div>
+
+                <ul class="recommendations-list">
+                    <li><strong>Single Org Strategy:</strong> Consolidate all operations into one Salesforce org to enable unified customer view and streamlined operations</li>
+                    <li><strong>Multi-Cloud Integration:</strong> Maintain separate ERP systems for US/Canada due to regulatory differences, integrate via MuleSoft</li>
+                    <li><strong>Mobile Architecture:</strong> Use Salesforce Mobile App with custom Lightning Web Components for field operations</li>
+                    <li><strong>Analytics Strategy:</strong> Leverage Salesforce Reports & Dashboards for operational reporting, external BI for executive dashboards</li>
+                </ul>
+
+                <div class="risk-mitigation">
+                    <div class="risk-title">Risk Mitigation:</div>
+                    <p>Implement data residency controls for Canada-specific data, use platform encryption for sensitive waste profile information, and establish comprehensive backup strategies.</p>
+                </div>
+            </div>
+
+            <!-- Data Architecture -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="solution-number">2</div>
+                        <h2 class="solution-title">Data Architecture</h2>
+                    </div>
+                    <span class="badge">Advanced</span>
+                </div>
+                <span class="solution-badge">Hierarchical Data Model with LDV Considerations</span>
+                
+                <div class="architecture-diagram">
+                    <div class="architecture-title">Data Model Structure</div>
+                    <div class="component-box">Account (Customer)</div>
+                    <div class="integration-line"></div>
+                    <div class="component-box">Account (Location) - Child</div>
+                    <div class="integration-line"></div>
+                    <div class="component-box">Waste_Profile__c - Master-Detail</div>
+                    <div class="integration-line"></div>
+                    <div class="component-box">Service_Schedule__c - Master-Detail</div>
+                    <div class="integration-line"></div>
+                    <div class="component-box">Service_Request__c - Lookup</div>
+                </div>
+
+                <ul class="recommendations-list">
+                    <li><strong>Master-Detail Relationships:</strong> Use for Account-Location-Waste Profile hierarchy to enforce data integrity and cascade deletes</li>
+                    <li><strong>LDV Strategy:</strong> Implement Big Objects for historical service records (>10M records), use selective queries with indexed fields</li>
+                    <li><strong>Data Skew Mitigation:</strong> Distribute large accounts across multiple queue owners, implement custom sharing for location-based access</li>
+                    <li><strong>Migration Strategy:</strong> Use phased migration approach - start with active customers, then migrate historical data in batches</li>
+                    <li><strong>Archival Strategy:</strong> Archive records older than 7 years to Big Objects, maintain referential integrity with custom lookups</li>
+                </ul>
+
+                <div class="risk-mitigation">
+                    <div class="risk-title">Performance Considerations:</div>
+                    <p>Implement custom indexes on frequently queried fields (Customer_ID, Location_ID, Service_Date), use async processing for bulk operations, and implement proper SOQL query optimization.</p>
+                </div>
+            </div>
+
+            <!-- Security Architecture -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="solution-number">3</div>
+                        <h2 class="solution-title">Security Architecture</h2>
+                    </div>
+                    <span class="badge">Critical</span>
+                </div>
+                <span class="solution-badge">Role-Based Access with External User Segmentation</span>
+                
+                <div class="architecture-diagram">
+                    <div class="architecture-title">Security Model</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="component-box">Role Hierarchy (Internal)</div>
+                        <div class="component-box">Sharing Sets (External)</div>
+                    </div>
+                    <div class="integration-line"></div>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                        <div class="component-box">Profiles & Permission Sets</div>
+                        <div class="component-box">OWD Settings</div>
+                        <div class="component-box">Field-Level Security</div>
+                    </div>
+                </div>
+
+                <ul class="recommendations-list">
+                    <li><strong>Role Hierarchy:</strong> Implement location-based roles (Specialist → Location Manager → Regional Manager → HQ)</li>
+                    <li><strong>Sharing Model:</strong> Use criteria-based sharing for cross-location visibility, manual sharing for specific customer assignments</li>
+                    <li><strong>External User Security:</strong> Implement sharing sets for customer portal access, restrict financial data from external users</li>
+                    <li><strong>Platform Encryption:</strong> Encrypt sensitive waste profile data, customer PII, and financial information</li>
+                    <li><strong>Compliance:</strong> Implement audit trails for all waste profile changes, maintain SOX compliance for financial integrations</li>
+                </ul>
+
+                <div class="risk-mitigation">
+                    <div class="risk-title">Security Controls:</div>
+                    <p>Enable MFA for all users, implement session security policies, use Shield Platform Encryption for sensitive data, and establish regular security reviews.</p>
+                </div>
+            </div>
+
+            <!-- Integration Architecture -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="solution-number">4</div>
+                        <h2 class="solution-title">Integration Architecture</h2>
+                    </div>
+                    <span class="badge">Enterprise</span>
+                </div>
+                <span class="solution-badge">Event-Driven Integration with MuleSoft ESB</span>
+                
+                <div class="architecture-diagram">
+                    <div class="architecture-title">Integration Patterns</div>
+                    <div class="component-box">MuleSoft ESB (Central Hub)</div>
+                    <div class="integration-line"></div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                        <div class="component-box">Real-time: Scheduling & Status</div>
+                        <div class="component-box">Batch: Nightly Data Sync</div>
+                    </div>
+                </div>
+
+                <ul class="recommendations-list">
+                    <li><strong>ESB Strategy:</strong> Use MuleSoft as integration hub to manage all external system communications and reduce point-to-point integrations</li>
+                    <li><strong>Real-time Integration:</strong> Use Platform Events for scheduling confirmations, service status updates, and truck location tracking</li>
+                    <li><strong>Batch Integration:</strong> Maintain nightly batch jobs for billing data synchronization and master data updates</li>
+                    <li><strong>Error Handling:</strong> Implement comprehensive error handling with retry mechanisms, dead letter queues, and notification systems</li>
+                    <li><strong>API Management:</strong> Use Salesforce REST APIs for external integrations, SOAP for ERP systems requiring legacy protocols</li>
+                </ul>
+
+                <div class="risk-mitigation">
+                    <div class="risk-title">Integration Reliability:</div>
+                    <p>Implement circuit breakers for external system calls, use async processing for non-critical integrations, and establish monitoring and alerting for integration health.</p>
+                </div>
+            </div>
+
+            <!-- Development Lifecycle -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="solution-number">5</div>
+                        <h2 class="solution-title">Development Lifecycle</h2>
+                    </div>
+                    <span class="badge">Process</span>
+                </div>
+                <span class="solution-badge">DevOps with Scaled Agile Framework</span>
+                
+                <div class="architecture-diagram">
+                    <div class="architecture-title">DevOps Pipeline</div>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                        <div class="component-box">Source Control (Git)</div>
+                        <div class="component-box">CI/CD Pipeline</div>
+                        <div class="component-box">Automated Testing</div>
+                        <div class="component-box">Deployment Automation</div>
+                    </div>
+                </div>
+
+                <ul class="recommendations-list">
+                    <li><strong>SFDX Strategy:</strong> Implement Salesforce DX with scratch orgs for development, enabling consistent development environments</li>
+                    <li><strong>Sandbox Strategy:</strong> Use Developer → QA → UAT → Production pipeline with appropriate data management for each environment</li>
+                    <li><strong>CI/CD Pipeline:</strong> Implement automated testing, code quality checks, and deployment validation before production releases</li>
+                    <li><strong>Testing Strategy:</strong> Maintain 75%+ code coverage, implement integration testing for all external system connections</li>
+                    <li><strong>Governance Model:</strong> Establish code review processes, change management procedures, and rollback strategies</li>
+                </ul>
+
+                <div class="risk-mitigation">
+                    <div class="risk-title">Quality Assurance:</div>
+                    <p>Implement automated regression testing, performance testing for LDV scenarios, security scanning for all code changes, and user acceptance testing for major releases.</p>
+                </div>
+            </div>
+
+            <!-- Solution Architecture -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="solution-number">6</div>
+                        <h2 class="solution-title">Solution Architecture</h2>
+                    </div>
+                    <span class="badge">Design</span>
+                </div>
+                <span class="solution-badge">Declarative-First with Strategic Customization</span>
+                
+                <div class="architecture-diagram">
+                    <div class="architecture-title">Solution Layers</div>
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 10px;">
+                        <div class="component-box">Declarative Layer (80%): Flows, Validation Rules, Process Builder</div>
+                        <div class="component-box">Custom Layer (20%): Apex, LWC, Triggers</div>
+                        <div class="component-box">Integration Layer: External Services, APIs</div>
+                    </div>
+                </div>
+
+                <ul class="recommendations-list">
+                    <li><strong>Declarative-First:</strong> Use Flow Builder for 80% of business logic, including waste profile creation, scheduling workflows, and approval processes</li>
+                    <li><strong>Custom Components:</strong> Implement Apex triggers only for complex validation rules, LWC for advanced UI requirements</li>
+                    <li><strong>Mobile Strategy:</strong> Use Salesforce Mobile App with custom LWC components for field operations and customer portal access</li>
+                    <li><strong>Reusability:</strong> Design Lightning Components as reusable modules, implement service layer pattern for Apex classes</li>
+                    <li><strong>Performance:</strong> Optimize component loading with lazy loading, implement proper data fetching strategies for mobile offline scenarios</li>
+                </ul>
+
+                <div class="risk-mitigation">
+                    <div class="risk-title">Technical Debt Management:</div>
+                    <p>Regular code reviews, technical debt tracking, refactoring sprints, and maintaining comprehensive documentation for all custom components.</p>
+                </div>
+            </div>
+
+            <!-- Identity & Access -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="solution-number">7</div>
+                        <h2 class="solution-title">Identity & Access</h2>
+                    </div>
+                    <span class="badge">Security</span>
+                </div>
+                <span class="solution-badge">SAML SSO with Social Identity Providers</span>
+                
+                <div class="architecture-diagram">
+                    <div class="architecture-title">Identity Architecture</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="component-box">SAML SSO (Internal Users)</div>
+                        <div class="component-box">Social Login (External Users)</div>
+                    </div>
+                    <div class="integration-line"></div>
+                    <div class="component-box">Salesforce Identity Provider</div>
+                </div>
+
+                <ul class="recommendations-list">
+                    <li><strong>Internal SSO:</strong> Implement SAML-based SSO with existing Windows Active Directory for seamless internal user authentication</li>
+                    <li><strong>External Identity:</strong> Enable Facebook, Twitter, and LinkedIn authentication for customer portal users</li>
+                    <li><strong>OAuth Strategy:</strong> Use JWT Bearer Flow for system-to-system integrations with logistics and ERP systems</li>
+                    <li><strong>MFA Implementation:</strong> Require multi-factor authentication for all internal users and optional for external users</li>
+                    <li><strong>Session Management:</strong> Implement appropriate session timeouts and security policies for different user types</li>
+                </ul>
+
+                <div class="risk-mitigation">
+                    <div class="risk-title">Identity Security:</div>
+                    <p>Regular security audits of identity providers, implement session security policies, monitor for suspicious authentication attempts, and maintain compliance with data protection regulations.</p>
+                </div>
+            </div>
+
+            <!-- Experience Cloud -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="solution-number">8</div>
+                        <h2 class="solution-title">Experience Cloud</h2>
+                    </div>
+                    <span class="badge">External</span>
+                </div>
+                <span class="solution-badge">Customer Portal with Multi-Language Support</span>
+                
+                <div class="architecture-diagram">
+                    <div class="architecture-title">Customer Portal Architecture</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="component-box">Customer Community</div>
+                        <div class="component-box">Partner Community</div>
+                    </div>
+                    <div class="integration-line"></div>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                        <div class="component-box">Waste Profile Management</div>
+                        <div class="component-box">Service Scheduling</div>
+                        <div class="component-box">Support Portal</div>
+                    </div>
+                </div>
+
+                <ul class="recommendations-list">
+                    <li><strong>Community Design:</strong> Create separate communities for customers and partners with appropriate access controls and branding</li>
+                    <li><strong>Sharing Strategy:</strong> Implement sharing sets for customer account access, enable cross-location visibility for multi-location customers</li>
+                    <li><strong>Multi-Language Support:</strong> Implement English, Spanish, and French language support using Salesforce translation workbench</li>
+                    <li><strong>Content Management:</strong> Integrate Salesforce CMS for dynamic content, Knowledge for self-service support</li>
+                    <li><strong>Mobile Optimization:</strong> Ensure responsive design for mobile access, optimize for field operations and customer self-service</li>
+                </ul>
+
+                <div class="risk-mitigation">
+                    <div class="risk-title">User Experience:</div>
+                    <p>Regular usability testing, performance monitoring for portal responsiveness, accessibility compliance (WCAG 2.1), and comprehensive user training programs.</p>
+                </div>
+            </div>
+
+            <!-- Governance & CTA Artifacts -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="solution-number">9</div>
+                        <h2 class="solution-title">Governance & CTA Artifacts</h2>
+                    </div>
+                    <span class="badge">Board</span>
+                </div>
+                <span class="solution-badge">Comprehensive Documentation & Review Process</span>
+                
+                <div class="architecture-diagram">
+                    <div class="architecture-title">Governance Framework</div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                        <div class="component-box">Architecture Review Board</div>
+                        <div class="component-box">Change Management Process</div>
+                    </div>
+                </div>
+
+                <ul class="recommendations-list">
+                    <li><strong>System Landscape Diagram:</strong> Document all systems, data flows, integration points, and security boundaries</li>
+                    <li><strong>Role Hierarchy Design:</strong> Create detailed role hierarchy with justification for each level and access requirements</li>
+                    <li><strong>Security Model Documentation:</strong> Document OWD settings, sharing rules, profiles, and permission sets with business justification</li>
+                    <li><strong>Data Model ERD:</strong> Create entity relationship diagrams showing all custom objects, relationships, and data flow</li>
+                    <li><strong>Use Case Documentation:</strong> Document detailed user scenarios for all major business processes with system interactions</li>
+                    <li><strong>Integration Architecture:</strong> Document all integration patterns, data exchange formats, and error handling strategies</li>
+                    <li><strong>Governance Model:</strong> Establish architecture review processes, code review standards, and deployment governance</li>
+                </ul>
+
+                <div class="risk-mitigation">
+                    <div class="risk-title">Documentation Quality:</div>
+                    <p>Regular architecture reviews, documentation updates with each major change, stakeholder sign-off process, and maintain version control for all architectural artifacts.</p>
+                </div>
+            </div>
+
+            <!-- Implementation Strategy -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="solution-number">10</div>
+                        <h2 class="solution-title">Implementation Strategy</h2>
+                    </div>
+                    <span class="badge">Execution</span>
+                </div>
+                <span class="solution-badge">Phased Rollout with Risk Mitigation</span>
+                
+                <div class="architecture-diagram">
+                    <div class="architecture-title">Implementation Phases</div>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                        <div class="component-box">Phase 1: Core Platform</div>
+                        <div class="component-box">Phase 2: Customer Portal</div>
+                        <div class="component-box">Phase 3: Field Operations</div>
+                        <div class="component-box">Phase 4: Advanced Features</div>
+                    </div>
+                </div>
+
+                <ul class="recommendations-list">
+                    <li><strong>Phase 1 (Months 1-3):</strong> Core Salesforce platform setup, data migration for active customers, basic account management</li>
+                    <li><strong>Phase 2 (Months 4-6):</strong> Customer portal implementation, waste profile management, basic scheduling functionality</li>
+                    <li><strong>Phase 3 (Months 7-9):</strong> Field operations mobile app, real-time tracking, integration with logistics systems</li>
+                    <li><strong>Phase 4 (Months 10-12):</strong> Advanced analytics, AI-powered insights, full integration with ERP systems</li>
+                    <li><strong>Risk Mitigation:</strong> Parallel run with legacy systems during transition, comprehensive testing at each phase, rollback procedures</li>
+                    <li><strong>Success Metrics:</strong> User adoption rates, system performance benchmarks, customer satisfaction scores, operational efficiency improvements</li>
+                </ul>
+
+                <div class="risk-mitigation">
+                    <div class="risk-title">Change Management:</div>
+                    <p>Comprehensive training programs for all user types, stakeholder engagement throughout implementation, regular communication updates, and feedback collection mechanisms.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2 style="color: white; margin-bottom: 20px; font-size: 2rem;">CTA Solution Complete</h2>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 30px;">
+                This comprehensive CTA solution design addresses all 10 domains of the Salesforce Certified Technical Architect exam, 
+                providing a complete architectural blueprint for Greenhouse Recycling Corporation's digital transformation.
+            </p>
+            <div style="margin-top: 20px; color: rgba(255,255,255,0.8); font-size: 1.1rem;">
+                <strong>Key Architectural Decisions:</strong><br>
+                • Single Org Strategy for unified customer experience<br>
+                • Event-Driven Integration with MuleSoft ESB<br>
+                • Declarative-First approach with strategic customization<br>
+                • Comprehensive security model with external user segmentation<br>
+                • Phased implementation with risk mitigation strategies
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects and animations
+            const cards = document.querySelectorAll('.solution-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Animate progress bars
+            setTimeout(() => {
+                const progressBars = document.querySelectorAll('.progress-fill');
+                progressBars.forEach((bar, index) => {
+                    setTimeout(() => {
+                        bar.style.width = '100%';
+                        bar.style.transition = 'width 2s ease-in-out';
+                    }, index * 100);
+                });
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

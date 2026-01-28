@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packt Medical Equipment - Salesforce Technical Architect Scenario</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #3b82f6;
+            --accent-color: #f59e0b;
+            --text-color: #333;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --medical-color: #10b981;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .scenario-overview {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-overview h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: #eff6ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #dbeafe;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #bfdbfe;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .process-flow {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid var(--success-color);
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            width: 2px;
+            height: 20px;
+            background-color: #ddd;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            background: var(--success-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .step-content h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        .step-content p {
+            margin: 0 0 1rem 0;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card h3::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .system-architecture {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-card {
+            background: #fffbeb;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .system-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #92400e;
+        }
+
+        .highlight-box {
+            background: #dbeafe;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0369a1;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .user-card {
+            background: #ecfdf5;
+            border: 1px solid #bfgfd7;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .user-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #065f46;
+        }
+
+        .challenge-box {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .challenge-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #b91c1c;
+        }
+
+        .integration-badge {
+            background: var(--warning-color);
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .medical-badge {
+            background: var(--medical-color);
+            color: white;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-number {
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Packt Medical Equipment (PME)</h1>
+        <p>Salesforce Certified Technical Architect - Sample Review Board Scenario</p>
+    </header>
+
+    <div class="container">
+        <div class="scenario-overview">
+            <h2>Project Overview</h2>
+            <p><strong>Packt Medical Equipment (PME)</strong> is a global medical equipment distributor with 75 years of experience, selling over 20,000 device models from various brands to health providers worldwide. With nearly 5 million devices sold last year and 10% annual growth, PME is modernizing its operations by replacing multiple legacy CRM solutions with a unified Salesforce platform while retaining key existing systems.</p>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>Business Scope</h3>
+                    <ul>
+                        <li>75 years of medical equipment distribution experience</li>
+                        <li>20,000+ device models from various brands</li>
+                        <li>Global operations with multiple locations</li>
+                        <li>5 million devices sold annually</li>
+                        <li>10% year-over-year growth rate</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Current Challenges</h3>
+                    <ul>
+                        <li>Multiple legacy CRM solutions across different locations</li>
+                        <li>Manual data entry in inventory management system</li>
+                        <li>Disconnected systems with no API integration</li>
+                        <li>Separate authentication for each system</li>
+                        <li>Quarterly ordering process requiring modernization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">20K+</div>
+                    <div>Device Models</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5M</div>
+                    <div>Annual Sales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10%</div>
+                    <div>Growth Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">75</div>
+                    <div>Years in Business</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="process-flow">
+            <h2>Order Management Lifecycle</h2>
+            
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Allocation Setup</h3>
+                    <p>Account managers set maximum and minimum allocation for each distributor's device type → System stores allocation parameters for automated order validation → Allocation data accessible for order processing workflow</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Allocation parameters per distributor and device type</li>
+                            <li>Integration with existing distributor data</li>
+                            <li>Flexible allocation management for account managers</li>
+                            <li>Historical allocation tracking for analysis</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Negotiation Phase</h3>
+                    <p>Distributor places order with device models and quantities → System validates quantities against allocation limits → Orders within limits auto-confirmed → Orders outside limits routed to account manager for approval</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Order creation in Salesforce with device selection</li>
+                            <li>Real-time allocation validation</li>
+                            <li>Automated approval workflow for out-of-allocation orders</li>
+                            <li>Integration with ERP for financial data retrieval</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Approval & Confirmation</h3>
+                    <p>System retrieves distributor's financial health indicators from ERP → Account manager reviews financial data and historical orders → Decision made on order approval → Order status updated accordingly</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>ERP integration for financial data retrieval</li>
+                            <li>Historical order analysis for decision support</li>
+                            <li>Approval workflow with notifications</li>
+                            <li>Order status tracking and updates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Shipping & Inventory Management</h3>
+                    <p>Inventory system creates multiple shipments with device manufacturer IDs → Shipments and line items visible to distributor fleet managers → Device status set to "in transit" → 3-day confirmation window for receipt</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Integration with inventory management system</li>
+                            <li>Manufacturer ID tracking for each device</li>
+                            <li>Real-time shipment status updates</li>
+                            <li>3-day confirmation workflow with notifications</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Inventory Status Management</h3>
+                    <p>Fleet managers confirm receipt and update device status → Devices marked as "available in stock" → Ongoing status updates for device lifecycle → Integration with inventory system for real-time synchronization</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Device status tracking (sold, returned, damaged, in stock)</li>
+                            <li>Manufacturer ID-based device management</li>
+                            <li>Real-time inventory updates</li>
+                            <li>Integration with legacy inventory system</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-architecture">
+            <h2>System Integration Architecture</h2>
+            <div class="architecture-grid">
+                <div class="system-card">
+                    <h4>Legacy Systems to Retain</h4>
+                    <ul>
+                        <li><strong>ERP System:</strong> Browser-based financial platform with SOAP/REST APIs</li>
+                        <li><strong>Inventory Management:</strong> MS SQL-based system with manual data entry</li>
+                        <li><strong>LDAP Directory:</strong> Centralized identity management</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Salesforce Ecosystem</h4>
+                    <ul>
+                        <li><strong>Sales Cloud:</strong> Order management and distributor relationships</li>
+                        <li><strong>Service Cloud:</strong> Support and inventory status management</li>
+                        <li><strong>Community Cloud:</strong> Distributor and fleet manager portals</li>
+                        <li><strong>Integration Cloud:</strong> API management and data synchronization</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Integration Requirements</h4>
+                    <ul>
+                        <li>Single sign-on across all systems</li>
+                        <li>Real-time ERP data integration for financial indicators</li>
+                        <li>Inventory system integration for shipment tracking</li>
+                        <li>Automated data synchronization to eliminate manual entry</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>Order Management</h3>
+                <ul>
+                    <li>Order origination in Salesforce with device model selection</li>
+                    <li>Automated allocation validation with minimum/maximum limits</li>
+                    <li>Approval workflow for out-of-allocation orders</li>
+                    <li>Integration with ERP for financial health indicators</li>
+                    <li>Historical order analysis for approval decisions</li>
+                    <li>Real-time order status tracking and notifications</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Inventory Management</h3>
+                <ul>
+                    <li>Integration with existing MS SQL inventory system</li>
+                    <li>Manufacturer ID tracking for each device</li>
+                    <li>Real-time shipment creation and status updates</li>
+                    <li>3-day confirmation workflow for receipt</li>
+                    <li>Device status management (sold, returned, damaged, in stock)</li>
+                    <li>Automated data synchronization to eliminate manual entry</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Authentication & Security</h3>
+                <ul>
+                    <li>Single sign-on across all systems (Salesforce, ERP, Inventory)</li>
+                    <li>Integration with existing LDAP directory</li>
+                    <li>Role-based access control for different user types</li>
+                    <li>Secure API integration with legacy systems</li>
+                    <li>Compliance with healthcare data regulations</li>
+                    <li>Audit trails for all order and inventory transactions</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Integration Architecture</h3>
+                <ul>
+                    <li>SOAP/REST API integration with ERP system</li>
+                    <li>Database integration with inventory management system</li>
+                    <li>Real-time data synchronization between systems</li>
+                    <li>Automated workflows to reduce manual data entry</li>
+                    <li>Scalable architecture to support 10% annual growth</li>
+                    <li>Monitoring and alerting for system performance</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="scenario-overview">
+            <h2>User Types & Access Matrix</h2>
+            <div class="user-types">
+                <div class="user-card">
+                    <h4>Account Managers</h4>
+                    <p>Set allocation parameters, review out-of-allocation orders, access ERP financial data, approve orders based on historical analysis.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Distributors</h4>
+                    <p>Place orders with device models and quantities, view order status, access allocation limits, receive approval notifications.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Fleet Managers</h4>
+                    <p>View shipment details with manufacturer IDs, confirm receipt within 3 days, update device inventory status, track device lifecycle.</p>
+                </div>
+                <div class="user-card">
+                    <h4>System Administrators</h4>
+                    <p>Manage user access, configure integration settings, monitor system performance, maintain data quality and security.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="challenge-box">
+            <h4>Key Technical Challenges</h4>
+            <ul>
+                <li><strong>Legacy System Integration:</strong> Complex integration with MS SQL inventory system lacking APIs</li>
+                <li><strong>Real-time Data Synchronization:</strong> Eliminating manual data entry while maintaining data integrity</li>
+                <li><strong>Multi-system SSO:</strong> Implementing single sign-on across Salesforce, ERP, and inventory systems</li>
+                <li><strong>Scalability Requirements:</strong> Architecture must support 10% annual growth in orders and devices</li>
+                <li><strong>Healthcare Compliance:</strong> Meeting regulatory requirements for medical equipment data</li>
+                <li><strong>Complex Approval Workflows:</strong> Financial data integration and historical analysis for order approvals</li>
+                <li><strong>Device Lifecycle Tracking:</strong> Manufacturer ID-based tracking across multiple systems</li>
+                <li><strong>Quarterly Ordering Process:</strong> Optimizing for high-volume quarterly ordering cycles</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Architecture Recommendations</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Phase 1</strong>
+                    <p>Order management and allocation system implementation</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 2</strong>
+                    <p>ERP integration for financial data and approval workflows</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 3</strong>
+                    <p>Inventory system integration and real-time synchronization</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 4</strong>
+                    <p>Single sign-on implementation and security hardening</p>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-tag">Salesforce Sales Cloud</span>
+                <span class="tech-tag">Salesforce Service Cloud</span>
+                <span class="tech-tag">Salesforce Community Cloud</span>
+                <span class="tech-tag">MuleSoft Integration</span>
+                <span class="tech-tag integration-badge">API Management</span>
+                <span class="tech-tag">SSO Implementation</span>
+                <span class="tech-tag">Database Integration</span>
+                <span class="tech-tag medical-badge">Healthcare Compliance</span>
+                <span class="tech-tag">Workflow Automation</span>
+                <span class="tech-tag">Real-time Sync</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            This scenario represents a complex medical equipment distribution company requiring 
+            sophisticated integration with legacy systems, real-time data synchronization, and 
+            healthcare compliance. The solution must balance modernization with system reliability, 
+            eliminate manual processes while maintaining data integrity, and support significant 
+            growth while ensuring regulatory compliance.
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            
+            requirementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

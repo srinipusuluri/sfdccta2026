@@ -1,0 +1,701 @@
+Download PDFes eles<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salesforce Technical Architect Mock Exam Scenarios</title>
+    <style>
+        :root {
+            --primary-color: #0070d2;
+            --secondary-color: #00a1e0;
+            --accent-color: #f59e0b;
+            --text-color: #333;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 1rem 0 0 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem;
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .table-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        thead {
+            background: #f1f5f9;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        th {
+            padding: 1.5rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        td {
+            padding: 1.5rem;
+            vertical-align: top;
+        }
+
+        .case-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .link-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #005a9e;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .features-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .feature-tag {
+            background: #e2e8f0;
+            color: #334155;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .feature-tag.sales-cloud {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .feature-tag.service-cloud {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .feature-tag.community-cloud {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .feature-tag.marketing-cloud {
+            background: #f3e8ff;
+            color: #5b21b6;
+        }
+
+        .feature-tag.iot-cloud {
+            background: #ffe4e1;
+            color: #b91c1c;
+        }
+
+        .feature-tag.cpq {
+            background: #cffafe;
+            color: #0e7490;
+        }
+
+        .feature-tag.integration {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .feature-tag.analytics {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .feature-tag.security {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .feature-tag.performance {
+            background: #fde68a;
+            color: #92400e;
+        }
+
+        .search-container {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 112, 210, 0.1);
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .link-group {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Salesforce Technical Architect</h1>
+        <p>Mock Exam Scenarios & Solutions</p>
+        <p style="margin-top: 1rem; font-size: 1.1rem; opacity: 0.9;">
+            <a href="ctaprep_index.html" style="color: white; text-decoration: underline; font-weight: 600;">CTA Exam Preparation Guide</a> - Comprehensive overview and study resources
+        </p>
+    </header>
+
+    <div class="container">
+        <div class="stats-overview">
+            <div class="stat-card">
+                <span class="stat-number">14</span>
+                <div class="stat-label">Mock Exam Scenarios</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">14</span>
+                <div class="stat-label">HTML Interfaces</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">14</span>
+                <div class="stat-label">PDF Scenarios</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">100%</span>
+                <div class="stat-label">Complete Coverage</div>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search scenarios by name, features, or keywords...">
+        </div>
+
+        <div class="table-container">
+            <table id="scenariosTable">
+                <thead>
+                    <tr>
+                        <th>Use Case</th>
+                        <th>HTML Interface</th>
+                        <th>PDF Document</th>
+                        <th>Key Salesforce Features</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="case-name">CityScooter</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="cityscooter_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="CityScooter.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag integration">MuleSoft Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                                <span class="feature-tag performance">Performance</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Laptop to Schools</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="laptop_to_schools_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="LaptopToSchools.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag marketing-cloud">Marketing Cloud</span>
+                                <span class="feature-tag integration">Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Universal Parcel</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="universal_parcel_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="UniversalParcel.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag integration">MuleSoft Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                                <span class="feature-tag performance">Performance</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Green Roof Systems</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="green_roof_systems_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="GreenRoofSystems.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag marketing-cloud">Marketing Cloud</span>
+                                <span class="feature-tag integration">Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Universal Safety Technologies</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="universal_safety_technologies_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="UniversalSafetyTechnologies.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag integration">MuleSoft Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                                <span class="feature-tag security">Security</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Packt Lightning Utilities</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="packt_lightning_utilities_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="PacktLightningUtilities.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag integration">MuleSoft Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                                <span class="feature-tag performance">Performance</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Packt Pioneer Auto</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="packt_pioneer_auto_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="PacktPioneerAuto.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag integration">MuleSoft Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                                <span class="feature-tag performance">Performance</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Packt Digital</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="packt_digital_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="PacktDigital.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag integration">MuleSoft Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                                <span class="feature-tag security">Security</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Packt Innovative Retailers</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="packt_innovative_retailers_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="PacktInnovativeRetailers.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag marketing-cloud">Marketing Cloud</span>
+                                <span class="feature-tag integration">Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Packt Medical Equipment</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="packt_medical_equipment_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="PacktMedicalEquipment.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag integration">MuleSoft Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                                <span class="feature-tag security">Security</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Packt Modern Furniture</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="packt_modern_furniture_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="PacktModernFurniture.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag integration">MuleSoft Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                                <span class="feature-tag performance">Performance</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Packt Online Wizz</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="packt_online_wizz_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="PacktOnlineWizz.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag marketing-cloud">Marketing Cloud</span>
+                                <span class="feature-tag integration">MuleSoft Integration</span>
+                                <span class="feature-tag performance">Performance</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Packt United Builders</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="packt_united_builders_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="PacktUnitedBuilders.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag iot-cloud">IoT Cloud</span>
+                                <span class="feature-tag integration">MuleSoft Integration</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="case-name">Packt Visiting Angels</td>
+                        <td>
+                            <div class="link-group">
+                                <a href="packt_visiting_angels_index.html" class="btn btn-primary">View Solution</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="link-group">
+                                <a href="PacktVisitingAngels.pdf" class="btn btn-secondary">View Use Case</a>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="features-list">
+                                <span class="feature-tag sales-cloud">Sales Cloud</span>
+                                <span class="feature-tag service-cloud">Service Cloud</span>
+                                <span class="feature-tag community-cloud">Community Cloud</span>
+                                <span class="feature-tag cpq">CPQ</span>
+                                <span class="feature-tag integration">Electronic Signature</span>
+                                <span class="feature-tag analytics">Analytics</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer-note">
+            This comprehensive collection provides interactive HTML interfaces for all 14 Salesforce Technical Architect 
+            mock exam scenarios. Each interface includes detailed business requirements, technical challenges, 
+            system architecture, and recommended Salesforce solutions. Use the search functionality to find 
+            specific scenarios or Salesforce features across all use cases.
+            <br><br>
+            <strong>Prepared by:</strong> <a href="https://www.linkedin.com/in/pusulurisrinivasa/" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Srinivasa Pusuluri</a>
+        </div>
+    </div>
+
+    <script>
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#scenariosTable tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Add click functionality to expand features
+        document.querySelectorAll('.features-list').forEach(list => {
+            list.addEventListener('click', function(e) {
+                if (e.target.classList.contains('feature-tag')) {
+                    const feature = e.target.textContent;
+                    alert(`Feature: ${feature}\n\nThis feature is commonly used in Salesforce Technical Architect solutions for:\n- ${feature} implementation patterns\n- Best practices and design considerations\n- Integration scenarios and use cases`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

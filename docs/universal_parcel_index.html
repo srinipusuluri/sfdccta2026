@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Parcel Lockers - Salesforce Technical Architect Scenario</title>
+    <style>
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #0f3460;
+            --highlight-color: #e94560;
+            --text-color: #333;
+            --bg-color: #f0f0f0;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --success-color: #2ecc71;
+            --warning-color: #f1c40f;
+            --danger-color: #e74c3c;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .scenario-overview {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-overview h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--highlight-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--highlight-color);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .user-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #bbdefb;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--highlight-color);
+        }
+
+        .process-flow {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid var(--success-color);
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            width: 2px;
+            height: 20px;
+            background-color: #ddd;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            background: var(--success-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .step-content h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        .step-content p {
+            margin: 0 0 1rem 0;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card h3::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .system-architecture {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-card {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .system-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #856404;
+        }
+
+        .highlight-box {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0c5460;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .user-card {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .user-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #1b5e20;
+        }
+
+        .challenge-box {
+            background: #ffebee;
+            border: 1px solid #ffcdd2;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .challenge-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #c62828;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-number {
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Universal Parcel Lockers (UPL)</h1>
+        <p>Salesforce Certified Technical Architect - Sample Review Board Scenario</p>
+    </header>
+
+    <div class="container">
+        <div class="scenario-overview">
+            <h2>Project Overview</h2>
+            <p><strong>Universal Parcel Lockers (UPL)</strong> is a multinational company providing innovative 24/7 parcel locker services across 10 European countries. They're expanding from private senders to the commercial sender market, requiring a comprehensive Salesforce implementation.</p>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>Business Scope</h3>
+                    <ul>
+                        <li>10 European countries with regional organization</li>
+                        <li>Three types of parcel lockers: small, medium, and big</li>
+                        <li>Transitioning from private to commercial sender market</li>
+                        <li>Monthly contract-based pricing with usage tracking</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Current Challenges</h3>
+                    <ul>
+                        <li>Manual onboarding and contract negotiation processes</li>
+                        <li>Disconnected systems causing data inconsistencies</li>
+                        <li>Complex multi-country compliance requirements</li>
+                        <li>Need for real-time parcel tracking and management</li>
+                        <li>Integration with legacy financial and shipping systems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="user-stats">
+                <div class="stat-card">
+                    <div class="stat-number">100K</div>
+                    <div>Customer Managers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">400K</div>
+                    <div>Pickup Point Managers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">25M</div>
+                    <div>Parcel Recipients</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1K/mo</div>
+                    <div>New Prospects</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="process-flow">
+            <h2>Business Process Flow</h2>
+            
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>New Customer Onboarding</h3>
+                    <p>Prospects submit forms via UPL website → Account Manager notification → Company validation via government registry → Contract negotiation with multiple proposals → Electronic signature → Portal access granted</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Multi-language welcome messages</li>
+                            <li>Government registry validation</li>
+                            <li>Flexible contract terms (monthly fees + overage charges)</li>
+                            <li>Electronic signature integration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Parcel Pickup Management</h3>
+                    <p>Pickup Point Manager orders pickup → Recipient details entered → Parcel size and destination selected → Registration in Shipping System → PDF label generation → Courier collection with QR scanning</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Simple, optimized user experience</li>
+                            <li>CSV file upload for bulk operations</li>
+                            <li>Real-time parcel registration</li>
+                            <li>Offline-capable mobile scanning</li>
+                            <li>Geolocation-based parcel locker selection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Complaints & Resolution</h3>
+                    <p>Complaint creation (Sender or Receiver) → Assignment to Regional Compliance Team → Investigation based on local regulations → Compensation approval → Automatic invoice settlement → Courier supervisor notification (if applicable)</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Spam prevention mechanisms</li>
+                            <li>Country-specific compliance rules</li>
+                            <li>Automatic compensation settlement</li>
+                            <li>Cross-system complaint creation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Invoicing & Payment Processing</h3>
+                    <p>Monthly usage calculation → Financial System integration → Invoice generation → Portal availability → Payment method setup → Automatic or manual payment → Service blocking for late payments</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Complex usage-based billing</li>
+                            <li>Multiple payment methods</li>
+                            <li>Automatic payment retry logic</li>
+                            <li>Service suspension for non-payment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-architecture">
+            <h2>System Architecture</h2>
+            <div class="architecture-grid">
+                <div class="system-card">
+                    <h4>Current Systems</h4>
+                    <ul>
+                        <li><strong>Sender Portal:</strong> Being replaced for commercial customers</li>
+                        <li><strong>Parcel Tracking System:</strong> SOAP API with high security</li>
+                        <li><strong>Financial System:</strong> REST APIs, remains in place</li>
+                        <li><strong>Route Optimization:</strong> In-house engine, needs flexibility</li>
+                        <li><strong>LDAP:</strong> User management and provisioning</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Integration Points</h4>
+                    <ul>
+                        <li>Government registry validation (external API)</li>
+                        <li>Financial system for billing and payments</li>
+                        <li>Shipping system for parcel registration</li>
+                        <li>Route optimization for delivery planning</li>
+                        <li>Social media for authentication (LinkedIn)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>Business Process Requirements</h3>
+                <ul>
+                    <li>Automated customer onboarding with government validation</li>
+                    <li>Flexible contract management with usage tracking</li>
+                    <li>Simple parcel pickup ordering with bulk operations</li>
+                    <li>Multi-language support for European markets</li>
+                    <li>Offline-capable mobile applications for couriers</li>
+                    <li>Country-specific compliance and complaint handling</li>
+                    <li>Complex usage-based billing with overage charges</li>
+                    <li>Automatic payment processing and retry logic</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>System Integration Requirements</h3>
+                <ul>
+                    <li>SOAP API integration with Parcel Tracking System</li>
+                    <li>REST API integration with Financial System</li>
+                    <li>Government registry validation API calls</li>
+                    <li>LDAP integration for user provisioning</li>
+                    <li>Electronic signature service integration</li>
+                    <li>Mobile app integration for couriers</li>
+                    <li>Route optimization system integration</li>
+                    <li>Social media authentication (LinkedIn)</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Security & Access Requirements</h3>
+                <ul>
+                    <li>Multi-country data isolation and compliance</li>
+                    <li>Role-based access control for 6+ user types</li>
+                    <li>Geographic-based access restrictions for couriers</li>
+                    <li>Export restrictions (25+ rows require approval)</li>
+                    <li>UAT data protection to prevent leaks</li>
+                    <li>LinkedIn authentication for external users</li>
+                    <li>Secure API communication with legacy systems</li>
+                    <li>Compensation visibility restrictions</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Reporting & Analytics Requirements</h3>
+                <ul>
+                    <li>Real-time usage tracking vs. contract limits</li>
+                    <li>Customer payment history and prediction</li>
+                    <li>Complaint resolution metrics by country</li>
+                    <li>Courier performance and compensation tracking</li>
+                    <li>Monthly parcel trends by type and region</li>
+                    <li>Account manager revenue forecasting</li>
+                    <li>Wall of Fame for top-performing couriers</li>
+                    <li>Unpaid invoice tracking and collection</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="scenario-overview">
+            <h2>User Types & Access Matrix</h2>
+            <div class="user-types">
+                <div class="user-card">
+                    <h4>Account Managers</h4>
+                    <p>Onboard customers, negotiate contracts, manage customer accounts. Regional access with customer isolation.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Complaint Analysts</h4>
+                    <p>Cross-regional team handling complaint resolution. Country-specific compliance rules apply.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Couriers</h4>
+                    <p>Pick up parcels from customer locations, deliver to hubs. Geographic-based access restrictions.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Delivery Staff</h4>
+                    <p>Transfer parcels between hubs and deliver to parcel machines.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Customer Managers</h4>
+                    <p>100K external users managing company's parcel operations and payments.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Pickup Point Managers</h4>
+                    <p>400K external users ordering pickups from assigned locations.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Parcel Recipients</h4>
+                    <p>25M external users collecting packages using security codes.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Executives & Sales Managers</h4>
+                    <p>Strategic decision-making based on sales and support analytics.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="challenge-box">
+            <h4>Key Technical Challenges</h4>
+            <ul>
+                <li><strong>Data Migration:</strong> Complex migration from single-table Sender Portal with duplicate data</li>
+                <li><strong>Multi-Country Compliance:</strong> Different regulatory requirements across 10 European countries</li>
+                <li><strong>Real-time Integration:</strong> High-volume integration with legacy systems using different protocols</li>
+                <li><strong>Mobile Offline Capability:</strong> Courier apps must work without internet connectivity</li>
+                <li><strong>Scalability:</strong> Supporting 25M recipients with real-time tracking</li>
+                <li><strong>Security:</strong> Preventing data leaks, especially in UAT environments</li>
+                <li><strong>Performance:</strong> Complex reporting on 5+ years of parcel data</li>
+                <li><strong>User Experience:</strong> Optimizing for high-volume operations with minimal steps</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Project Timeline & Phases</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Phase 1</strong>
+                    <p>Commercial Sender Portal replacement</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 2</strong>
+                    <p>Private Sender Portal evaluation</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Ongoing</strong>
+                    <p>Mobile app development and optimization</p>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-tag">Salesforce Sales Cloud</span>
+                <span class="tech-tag">Service Cloud</span>
+                <span class="tech-tag">Community Cloud</span>
+                <span class="tech-tag">Mobile SDK</span>
+                <span class="tech-tag">MuleSoft</span>
+                <span class="tech-tag">Heroku</span>
+                <span class="tech-tag">Lightning Web Components</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            This scenario represents a complex multinational Salesforce implementation requiring sophisticated 
+            integration with legacy systems, multi-country compliance, high-volume operations, and a diverse 
+            user base. The solution must balance regulatory requirements with user experience, scalability with 
+            performance, and integration complexity with maintainability across 10 European markets.
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            
+            requirementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

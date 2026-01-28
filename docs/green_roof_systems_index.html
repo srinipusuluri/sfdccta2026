@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Roof Systems - Salesforce Technical Architect Scenario</title>
+    <style>
+        :root {
+            --primary-color: #27ae60;
+            --secondary-color: #2ecc71;
+            --accent-color: #2c3e50;
+            --text-color: #333;
+            --bg-color: #f8fff8;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --success-color: #27ae60;
+            --warning-color: #f1c40f;
+            --danger-color: #e74c3c;
+            --leaf-color: #1e8449;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .scenario-overview {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-overview h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: #f0fff0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #e8f5e9;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #c8e6c9;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .process-flow {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f0fff0;
+            border-radius: 12px;
+            border-left: 4px solid var(--success-color);
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            width: 2px;
+            height: 20px;
+            background-color: #ddd;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            background: var(--success-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .step-content h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        .step-content p {
+            margin: 0 0 1rem 0;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card h3::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .system-architecture {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-card {
+            background: #fff3e0;
+            border: 1px solid #ffe0b2;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .system-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #e65100;
+        }
+
+        .highlight-box {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0d47a1;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .user-card {
+            background: #f1f8e9;
+            border: 1px solid #dcedc8;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .user-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #33691e;
+        }
+
+        .challenge-box {
+            background: #fff3e0;
+            border: 1px solid #ffe0b2;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .challenge-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #e65100;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            background: var(--warning-color);
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .strategic-badge {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f0fff0;
+            border-radius: 8px;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-number {
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Green Roof Systems (GRS)</h1>
+        <p>Salesforce Certified Technical Architect - Sample Review Board Scenario</p>
+    </header>
+
+    <div class="container">
+        <div class="scenario-overview">
+            <h2>Project Overview</h2>
+            <p><strong>Green Roof Systems (GRS)</strong> is a global company designing and planning green roofs for customers in large metropolitan areas. With 200,000+ completed projects across Europe for 150,000 customers, they're expanding into Canada and the United States, requiring a unified Salesforce implementation to replace 10 regional CRM systems.</p>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>Business Scope</h3>
+                    <ul>
+                        <li>10 regional offices across Europe (country-specific)</li>
+                        <li>5,000 installation companies in network</li>
+                        <li>Expansion planned to Canada and US</li>
+                        <li>Expected business growth: 100% (doubling)</li>
+                        <li>Project types: Single buildings to multi-site corporate accounts</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Current Challenges</h3>
+                    <ul>
+                        <li>10 disparate regional CRM systems with customizations</li>
+                        <li>Manual processes for project discovery and sales</li>
+                        <li>Disconnected systems for billing, learning, and plant management</li>
+                        <li>Need for unified customer experience across regions</li>
+                        <li>Complex multi-system integration requirements</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">200K+</div>
+                    <div>Completed Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">150K</div>
+                    <div>Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5K</div>
+                    <div>Installation Companies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10</div>
+                    <div>Regional Offices</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="process-flow">
+            <h2>Green Roof Project Lifecycle</h2>
+            
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Project Discovery & Sales Process</h3>
+                    <p>Marketers attend conferences → Gather project details → Verify project feasibility → Flag priority projects → Assign to sales representatives → Site visits with mobile data capture → Generate estimates → Customer approval → Project creation and design consultant assignment</p>
+                    <div class="highlight-box">
+                        <h4>Priority Management</h4>
+                        <ul>
+                            <li><span class="priority-badge">HIGH</span> Projects: Start date within 3 months OR budget > €100k</li>
+                            <li><span class="priority-badge strategic-badge">STRATEGIC</span> Projects: Budget > €500k</li>
+                            <li>5 business day follow-up requirement for priority projects</li>
+                            <li>Customer history preservation for returning clients</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Project Design Process</h3>
+                    <p>Design consultant assignment → Customer collaboration on plant choices → Design iterations with file sharing → Specialty plant reservation → Permit application submission → Government agency integration → Customer approval workflow → Installer selection based on training</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Large file sharing (30-60 MB installation plans)</li>
+                            <li>Real-time plant reservation system integration</li>
+                            <li>Government permit application web services</li>
+                            <li>Training-based installer qualification system</li>
+                            <li>Design consultant recognition program</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Project Installation Process</h3>
+                    <p>Installer assignment → Site review with offline tablet access → Plant purchasing and tracking → Installation with 60-day guarantee → Final inspection and customer sign-off → Invoice generation → Online payment portal → Customer issue submission</p>
+                    <div class="highlight-box">
+                        <h4>Installation Management</h4>
+                        <ul>
+                            <li>Offline-capable tablet applications</li>
+                            <li>Plant tracking: species, cost, quantity per project</li>
+                            <li>Scale: 400 installations/month, up to 5,000 species per installation</li>
+                            <li>60-day plant guarantee tracking</li>
+                            <li>Customer portal for payments and issues</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-architecture">
+            <h2>System Integration Architecture</h2>
+            <div class="architecture-grid">
+                <div class="system-card">
+                    <h4>Core Systems</h4>
+                    <ul>
+                        <li><strong>Billing System:</strong> Oracle database with http API</li>
+                        <li><strong>Learning Management System:</strong> Training course tracking</li>
+                        <li><strong>Specialty Plants Application:</strong> SAML-enabled plant database</li>
+                        <li><strong>Government Agencies:</strong> Web services for permit applications</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Integration Requirements</h4>
+                    <ul>
+                        <li>Customer invoice and billing data synchronization</li>
+                        <li>Real-time training course completion tracking</li>
+                        <li>Plant availability and reservation management</li>
+                        <li>Permit application submission and tracking</li>
+                        <li>Single sign-on across all systems</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>Business Process Requirements</h3>
+                <ul>
+                    <li>Automated project discovery and verification workflow</li>
+                    <li>Priority-based project management with escalation</li>
+                    <li>Mobile site visit data capture with GPS and media</li>
+                    <li>Collaborative design process with large file sharing</li>
+                    <li>Real-time specialty plant reservation system</li>
+                    <li>Government permit application integration</li>
+                    <li>Offline-capable installation management</li>
+                    <li>Customer portal for payments and issue tracking</li>
+                    <li>Design consultant recognition and training tracking</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>System Integration Requirements</h3>
+                <ul>
+                    <li>Oracle Billing System API integration</li>
+                    <li>Learning Management System real-time sync</li>
+                    <li>Specialty Plants Application SAML integration</li>
+                    <li>Government agency web service integration</li>
+                    <li>Single sign-on with LDAP identity provider</li>
+                    <li>Corporate intranet integration for employee access</li>
+                    <li>Installer access management across systems</li>
+                    <li>Multi-system authentication and authorization</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Security & Access Requirements</h3>
+                <ul>
+                    <li>Regional data isolation for sales and design teams</li>
+                    <li>Strategic Sales Team cross-regional access</li>
+                    <li>Design consultant permit application visibility</li>
+                    <li>Manager access to all regional data</li>
+                    <li>Installer project-specific access only</li>
+                    <li>Installation Manager team-wide access</li>
+                    <li>Multi-language support for all users</li>
+                    <li>Facebook authentication for customer portal</li>
+                    <li>Customer data isolation and privacy</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Reporting & Analytics Requirements</h3>
+                <ul>
+                    <li>Installer training course completion reports</li>
+                    <li>Regional revenue and project status roll-ups</li>
+                    <li>Specialty plant reservation tracking</li>
+                    <li>Design consultant performance and recognition</li>
+                    <li>Project pipeline and conversion metrics</li>
+                    <li>Customer satisfaction and issue tracking</li>
+                    <li>Installation performance and guarantee tracking</li>
+                    <li>Multi-country compliance reporting</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="scenario-overview">
+            <h2>User Types & Access Matrix</h2>
+            <div class="user-types">
+                <div class="user-card">
+                    <h4>Marketers</h4>
+                    <p>Attend conferences, gather project details, verify feasibility. May work across multiple regions.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Sales Representatives</h4>
+                    <p>Regional sales, site visits, estimate generation. Single country assignment with priority escalation.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Strategic Sales Team</h4>
+                    <p>Cross-regional sales for large accounts. Access to all strategic priority projects.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Design Consultants</h4>
+                    <p>Project design, permit applications, installer selection. Recognition program based on expertise.</p>
+                </div>
+                <div class="user-card">
+                    <h4>GRS Managers</h4>
+                    <p>Regional oversight of sales and design teams. Access to all regional customer and project data.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Installers</h4>
+                    <p>Plant purchasing and installation. Project-specific access with offline capabilities.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Installation Managers</h4>
+                    <p>Manage multiple installers. Team-wide access to assigned projects and customer data.</p>
+                </div>
+                <div class="user-card">
+                    <h4>Customers</h4>
+                    <p>Project collaboration, design approval, payments, and issue submission via portal.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="challenge-box">
+            <h4>Key Technical Challenges</h4>
+            <ul>
+                <li><strong>Data Migration:</strong> Consolidating 10 regional CRM systems with customizations</li>
+                <li><strong>Multi-System Integration:</strong> Oracle billing, LMS, specialty plants, government APIs</li>
+                <li><strong>File Management:</strong> Large design files (30-60 MB) with collaborative sharing</li>
+                <li><strong>Offline Capabilities:</strong> Installer tablet applications without constant internet</li>
+                <li><strong>Real-time Plant Reservation:</strong> Preventing double-booking across multiple projects</li>
+                <li><strong>Multi-Country Compliance:</strong> Different permit processes and regulations</li>
+                <li><strong>Scale Requirements:</strong> 400 installations/month with 5,000 species per installation</li>
+                <li><strong>Single Sign-On:</strong> LDAP integration across diverse system landscape</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Project Timeline & Phases</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Phase 1</strong>
+                    <p>Replace 10 regional CRM systems</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 2</strong>
+                    <p>Expand to Canada and US markets</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Ongoing</strong>
+                    <p>System integration and optimization</p>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-tag">Salesforce Sales Cloud</span>
+                <span class="tech-tag">Service Cloud</span>
+                <span class="tech-tag">Community Cloud</span>
+                <span class="tech-tag">Mobile SDK</span>
+                <span class="tech-tag">MuleSoft</span>
+                <span class="tech-tag">Heroku</span>
+                <span class="tech-tag">Lightning Web Components</span>
+                <span class="tech-tag">File Management</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            This scenario represents a complex multinational Salesforce implementation requiring sophisticated 
+            integration with legacy systems, multi-country compliance, large file management, and a diverse 
+            user base. The solution must balance regional customization with global standardization, offline 
+            capabilities with real-time data synchronization, and complex business processes with user experience.
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            
+            requirementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

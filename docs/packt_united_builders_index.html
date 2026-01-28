@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packt United Builders - Salesforce Technical Architect Scenario</title>
+    <style>
+        :root {
+            --primary-color: #059669;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --text-color: #333;
+            --bg-color: #f0fdf4;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --builder-color: #64748b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .scenario-overview {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .scenario-overview h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: #ecfdf5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #dbeafe;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #bfdbfe;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .process-flow {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f0fdf4;
+            border-radius: 12px;
+            border-left: 4px solid var(--success-color);
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            width: 2px;
+            height: 20px;
+            background-color: #ddd;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            background: var(--success-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .step-content h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        .step-content p {
+            margin: 0 0 1rem 0;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirement-card h3::before {
+            content: "📋";
+            font-size: 1.2rem;
+        }
+
+        .system-architecture {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-card {
+            background: #fffbeb;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .system-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #92400e;
+        }
+
+        .highlight-box {
+            background: #dbeafe;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0369a1;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .user-card {
+            background: #ecfdf5;
+            border: 1px solid #bfgfd7;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .user-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #065f46;
+        }
+
+        .challenge-box {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .challenge-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #b91c1c;
+        }
+
+        .integration-badge {
+            background: var(--warning-color);
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .builder-badge {
+            background: var(--builder-color);
+            color: white;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f0fdf4;
+            border-radius: 8px;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-number {
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Packt United Builders (PUB)</h1>
+        <p>Salesforce Certified Technical Architect - Sample Review Board Scenario</p>
+    </header>
+
+    <div class="container">
+        <div class="scenario-overview">
+            <h2>Project Overview</h2>
+            <p><strong>Packt United Builders (PUB)</strong> is a global property developer with 200 offices across 20 regions, managing 100,000 properties worldwide. With 5M+ B2C customers, 100K+ B2B customers, and 50K+ suppliers, PUB is implementing a unified Salesforce platform to replace disconnected systems and enable IoT sensor monitoring, property management, and global operations across diverse regulatory environments.</p>
+            
+            <div class="company-info">
+                <div class="info-card">
+                    <h3>Global Operations</h3>
+                    <ul>
+                        <li>200 offices across 20 regions</li>
+                        <li>15 US states, France, Germany, Italy, UAE, Singapore</li>
+                        <li>100,000 managed properties worldwide</li>
+                        <li>10 smart devices per property (1M+ IoT sensors)</li>
+                        <li>10% annual property portfolio growth</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Customer Base</h3>
+                    <ul>
+                        <li>5 million B2C customers</li>
+                        <li>100,000 B2B customers</li>
+                        <li>50,000 suppliers and contractors</li>
+                        <li>Property design, build, management, maintenance</li>
+                        <li>Bespoke projects for VIP B2C and B2B clients</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">1M+</div>
+                    <div>IoT Sensors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">200</div>
+                    <div>Global Offices</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100K</div>
+                    <div>Properties</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10%</div>
+                    <div>Annual Growth</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="process-flow">
+            <h2>Property Lifecycle & IoT Integration</h2>
+            
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Property Design & Development</h3>
+                    <p>Designers meet with customers → Bespoke property design on tablets → PDF generation and document management → Project management and engineering supervision → Integration with regional ERP systems</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Mobile design application integration</li>
+                            <li>PDF document management with SharePoint</li>
+                            <li>Project progress tracking and reporting</li>
+                            <li>Regional ERP integration for compliance</li>
+                            <li>Multi-language support across 20 regions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>IoT Sensor Monitoring & Management</h3>
+                    <p>1M+ sensors send status every 30 seconds → Unified monitoring platform → Real-time alerts and notifications → Predictive maintenance analytics → Integration with property management workflows</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Handle 1M+ sensors with 30-second intervals</li>
+                            <li>Replace 7 disconnected monitoring systems</li>
+                            <li>Real-time signal processing and interpretation</li>
+                            <li>Automated alerts and response workflows</li>
+                            <li>Predictive maintenance capabilities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Property Sales & Management</h3>
+                    <p>10,000 sales agents manage sales cycle → Customer relationship management → Maintenance contract management → Property handover and onboarding → Customer portal and mobile app access</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Replace 5 disconnected CRM systems</li>
+                            <li>Global sales cycle management</li>
+                            <li>Customer portal for B2C and B2B</li>
+                            <li>Mobile application for customer access</li>
+                            <li>Marketing communication capabilities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Maintenance & Support Operations</h3>
+                    <p>5,000 specialists handle scheduled maintenance → 100 regional directors receive progress reports → 50 property supervisors manage support cases → Customer ticket management → SLA-based service delivery</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>Replace inefficient maintenance system</li>
+                            <li>5-year historical data analysis</li>
+                            <li>Regional director reporting dashboards</li>
+                            <li>Customer support case management</li>
+                            <li>Service level agreement tracking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Analytics & Business Intelligence</h3>
+                    <p>IoT sensor data analysis for trends → Maintenance data analytics → Customer behavior insights → Market trend identification → Executive dashboards and reporting</p>
+                    <div class="highlight-box">
+                        <h4>Key Requirements</h4>
+                        <ul>
+                            <li>5-year historical data analysis</li>
+                            <li>IoT sensor trend identification</li>
+                            <li>Customer preference analytics</li>
+                            <li>Market trend reporting</li>
+                            <li>Executive dashboard capabilities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-architecture">
+            <h2>System Integration Architecture</h2>
+            <div class="architecture-grid">
+                <div class="system-card">
+                    <h4>Current Systems</h4>
+                    <ul>
+                        <li><strong>7 Monitoring Systems:</strong> Disconnected IoT sensor monitoring</li>
+                        <li><strong>4 ERP Systems:</strong> Regional (USA, Europe, UAE, Singapore)</li>
+                        <li><strong>5 CRM Systems:</strong> Regional property management CRMs</li>
+                        <li><strong>Custom Design App:</strong> Tablet-based design tool with PDF output</li>
+                        <li><strong>Central Maintenance System:</strong> Inefficient legacy system</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Salesforce Ecosystem</h4>
+                    <ul>
+                        <li><strong>Service Cloud:</strong> Customer support and case management</li>
+                        <li><strong>Sales Cloud:</strong> Property sales and CRM operations</li>
+                        <li><strong>Community Cloud:</strong> Customer and partner portals</li>
+                        <li><strong>Marketing Cloud:</strong> Customer communication and marketing</li>
+                        <li><strong>IoT Cloud:</strong> Sensor data processing and monitoring</li>
+                    </ul>
+                </div>
+                
+                <div class="system-card">
+                    <h4>Integration & Infrastructure</h4>
+                    <ul>
+                        <li><strong>Azure AD:</strong> Single sign-on for internal users</li>
+                        <li><strong>Microsoft SharePoint:</strong> Document management and storage</li>
+                        <li><strong>MuleSoft:</strong> Integration with regional ERP systems</li>
+                        <li><strong>Mobile SDK:</strong> Global mobile application platform</li>
+                        <li><strong>Tableau:</strong> Advanced analytics and business intelligence</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>IoT Sensor Management</h3>
+                <ul>
+                    <li>Handle 1M+ sensors sending data every 30 seconds</li>
+                    <li>Replace 7 disconnected monitoring systems</li>
+                    <li>Real-time signal processing and interpretation</li>
+                    <li>Automated alerts and response workflows</li>
+                    <li>Predictive maintenance analytics</li>
+                    <li>Integration with property management workflows</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Global Property Management</h3>
+                <ul>
+                    <li>Unified platform across 20 regions</li>
+                    <li>Regional compliance with local regulations</li>
+                    <li>Multi-language support for global operations</li>
+                    <li>Integration with 4 regional ERP systems</li>
+                    <li>Document management with SharePoint integration</li>
+                    <li>Mobile application for global employee access</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Customer Experience</h3>
+                <ul>
+                    <li>Mobile application for 5M+ B2C customers</li>
+                    <li>Portal access for 100K+ B2B customers</li>
+                    <li>Property ticket management and support</li>
+                    <li>Customer profile management and updates</li>
+                    <li>Marketing communication based on preferences</li>
+                    <li>Modern, bespoke user experience and UI</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Business Intelligence</h3>
+                <ul>
+                    <li>5-year historical data analysis</li>
+                    <li>IoT sensor trend identification</li>
+                    <li>Customer behavior and preference analytics</li>
+                    <li>Market trend reporting and insights</li>
+                    <li>Executive dashboards for regional directors</li>
+                    <li>Real-time operational metrics</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>System Integration</h3>
+                <ul>
+                    <li>Azure AD integration for SSO</li>
+                    <li>Regional ERP system integration</li>
+                    <li>SharePoint integration for document management</li>
+                    <li>Mobile application platform for global access</li>
+                    <li>Legacy system migration and data consolidation</li>
+                    <li>Real-time data synchronization across systems</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Scalability & Performance</h3>
+                <ul>
+                    <li>Handle 1M+ IoT sensors with high-frequency data</li>
+                    <li>Support 5M+ B2C and 100K+ B2B users</li>
+                    <li>Global performance across 20 regions</li>
+                    <li>10% annual growth accommodation</li>
+                    <li>Real-time processing for critical operations</li>
+                    <li>High availability and disaster recovery</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="scenario-overview">
+            <h2>User Types & Access Matrix</h2>
+            <div class="user-types">
+                <div class="user-card">
+                    <h4>Internal Users (15,300)</h4>
+                    <p>300 designers, 10,000 project managers, 5,000 maintenance specialists, 10,000 sales agents, 100 regional directors, 50 property supervisors</p>
+                </div>
+                <div class="user-card">
+                    <h4>B2C Customers (5M+)</h4>
+                    <p>Property owners and lessees with mobile app access, ticket management, and profile updates</p>
+                </div>
+                <div class="user-card">
+                    <h4>B2B Customers (100K+)</h4>
+                    <p>Corporate clients with enhanced portal access and bulk property management capabilities</p>
+                </div>
+                <div class="user-card">
+                    <h4>Suppliers & Contractors (50K+)</h4>
+                    <p>Service providers with project-specific access and collaboration tools</p>
+                </div>
+                <div class="user-card">
+                    <h4>Regional Directors</h4>
+                    <p>Executive reporting, performance dashboards, and strategic decision-making tools</p>
+                </div>
+                <div class="user-card">
+                    <h4>Property Supervisors</h4>
+                    <p>Customer support case management, SLA tracking, and service delivery oversight</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="challenge-box">
+            <h4>Key Technical Challenges</h4>
+            <ul>
+                <li><strong>Massive IoT Scale:</strong> 1M+ sensors with 30-second data intervals requiring real-time processing</li>
+                <li><strong>Global Regulatory Compliance:</strong> 20 regions with different property development and management regulations</li>
+                <li><strong>System Integration Complexity:</strong> 17+ disconnected systems requiring unified platform migration</li>
+                <li><strong>Multi-Regional ERP Integration:</strong> 4 different ERP systems with varying data requirements</li>
+                <li><strong>Legacy System Migration:</strong> 5 years of historical data from inefficient maintenance system</li>
+                <li><strong>Performance at Scale:</strong> 5M+ B2C users, 100K+ B2B users, and 15K+ internal users</li>
+                <li><strong>Real-time Sensor Processing:</strong> Sub-second response times for critical fire and safety monitoring</li>
+                <li><strong>Document Management:</strong> Structured storage of design documents across global SharePoint integration</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>Architecture Recommendations</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Phase 1</strong>
+                    <p>IoT Cloud implementation and sensor data unification</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 2</strong>
+                    <p>Service Cloud and Sales Cloud deployment with regional customization</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 3</strong>
+                    <p>Community Cloud portals and mobile application development</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Phase 4</strong>
+                    <p>Advanced analytics, business intelligence, and performance optimization</p>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-tag">Salesforce IoT Cloud</span>
+                <span class="tech-tag">Salesforce Service Cloud</span>
+                <span class="tech-tag">Salesforce Sales Cloud</span>
+                <span class="tech-tag">Salesforce Community Cloud</span>
+                <span class="tech-tag integration-badge">Azure AD Integration</span>
+                <span class="tech-tag">SharePoint Integration</span>
+                <span class="tech-tag">MuleSoft Integration</span>
+                <span class="tech-tag builder-badge">Property Management</span>
+                <span class="tech-tag">Mobile SDK</span>
+                <span class="tech-tag">Analytics</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            This scenario represents a complex global property development company requiring 
+            massive IoT sensor integration, multi-regional compliance, extensive system 
+            consolidation, and sophisticated customer experience management. The solution 
+            must handle real-time sensor data at massive scale while maintaining regulatory 
+            compliance across diverse global markets and providing seamless user experiences 
+            for millions of customers and thousands of employees.
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const requirementCards = document.querySelectorAll('.requirement-card');
+            
+            requirementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
